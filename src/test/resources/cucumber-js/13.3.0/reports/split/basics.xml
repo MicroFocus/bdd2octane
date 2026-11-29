@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<testsuite name="Cucumber" time="0.029" tests="10" skipped="1" failures="6" errors="0" timestamp="2026-11-29T12:51:21.240Z">
+  <testcase classname="Latest basics" name="All steps pass" time="0.002">
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When another passing step...................................................passed
+Then a final passing step...................................................passed]]></system-out>
+  </testcase>
+  <testcase classname="Latest basics" name="Middle step fails" time="0.002">
+    <failure type="AssertionError" message="middle step failure"><![CDATA[AssertionError [ERR_ASSERTION]: middle step failure
+    at World.<anonymous> (/work/features/step_definitions/steps.js:37:10)]]></failure>
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When a step that fails with "middle step failure"...........................failed
+Then a final passing step...................................................skipped]]></system-out>
+  </testcase>
+  <testcase classname="Latest basics" name="Step raises an error" time="0.001">
+    <failure type="TypeError" message="unexpected error"><![CDATA[TypeError: unexpected error
+    at World.<anonymous> (/work/features/step_definitions/steps.js:41:9)]]></failure>
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When a step that raises an error............................................failed
+Then a final passing step...................................................skipped]]></system-out>
+  </testcase>
+  <testcase classname="Latest basics" name="Undefined step" time="0.002">
+    <failure/>
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When a step without any definition..........................................undefined
+Then a final passing step...................................................skipped]]></system-out>
+  </testcase>
+  <testcase classname="Latest basics" name="Pending step" time="0">
+    <failure/>
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When a pending step.........................................................pending
+Then a final passing step...................................................skipped]]></system-out>
+  </testcase>
+  <testcase classname="Latest basics" name="Ambiguous step" time="0.001">
+    <failure/>
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When an ambiguous step......................................................ambiguous
+Then a final passing step...................................................skipped]]></system-out>
+  </testcase>
+  <testcase classname="Latest basics" name="Skipped scenario" time="0">
+    <skipped/>
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When a step that skips the scenario.........................................skipped
+Then a final passing step...................................................skipped]]></system-out>
+  </testcase>
+  <testcase classname="Latest basics" name="Repeated identical steps" time="0.001">
+    <failure type="Error" message="counter incremented more than once"><![CDATA[Error: counter incremented more than once
+    at World.<anonymous> (/work/features/step_definitions/steps.js:59:11)]]></failure>
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When the counter is incremented.............................................passed
+And the counter is incremented..............................................failed
+Then a final passing step...................................................skipped]]></system-out>
+  </testcase>
+  <testcase classname="Latest basics" name="Data table and doc string" time="0.001">
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given the following cucumbers:..............................................passed
+And the following note:.....................................................passed
+Then the cucumber count is 4................................................passed]]></system-out>
+  </testcase>
+  <testcase classname="Latest basics" name="Shared scenario name" time="0">
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given a passing step........................................................passed
+Then a final passing step...................................................passed]]></system-out>
+  </testcase>
+</testsuite>

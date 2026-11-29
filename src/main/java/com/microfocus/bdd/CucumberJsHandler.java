@@ -32,16 +32,34 @@
 package com.microfocus.bdd;
 
 import com.microfocus.bdd.api.*;
+import io.cucumber.messages.types.Examples;
+import io.cucumber.messages.types.FeatureChild;
+import io.cucumber.messages.types.Rule;
+import io.cucumber.messages.types.RuleChild;
+import io.cucumber.messages.types.Scenario;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import java.util.OptionalInt;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
+/**
+ * Reads a testcase of the built-in junit formatter of Cucumber-js. The testcase is named
+ * "[rule - ]scenario[ - examples - #e.r[: pickle name]]" and its system-out has one
+ * "keyword step text....status" line per step. Step durations are not reported.
+ */
 public class CucumberJsHandler implements BddFrameworkHandler {
+    private static final Pattern STEP_RESULT = Pattern.compile(".+\\.\\.(passed|failed|skipped|pending|undefined|ambiguous|unknown)");
+
     private Element element;
-    private String failureStep;
-    private String errorMessage;
-    private Optional<Long> failureDuration;
-    private Map<String, Optional<Long>> passedStepWithDuration;
-    private boolean isSkipped = false;
+    private List<String> stepResults;
+    private String failure;
+    private boolean failedOutsideSteps;
+    private int nextStepResult;
+    private int outlineIndex;
 
     @Override
     public String getName() {
@@ -51,92 +69,132 @@ public class CucumberJsHandler implements BddFrameworkHandler {
     @Override
     public void setElement(Element element) {
         this.element = element;
-        passedStepWithDuration = new HashMap<>();
-        if(!element.getChildren().isEmpty()) {
-            for(Element stepElement: element.getChildren()) {
-                if(stepElement.getName().equals("testcase")) {
-                    if(stepElement.getChildren().isEmpty()) {
-                        passedStepWithDuration.put(stepElement.getAttribute("name"), convertToLong(stepElement.getAttribute("time")));
-                    } else if (stepElement.getChildren().get(0).getName().equals("failure")) {
-                        Element failedStep = stepElement.getChildren().get(0);
-                        failureStep = stepElement.getAttribute("name");
-                        errorMessage = failedStep.getText();
-                        failureDuration = convertToLong(failedStep.getAttribute("time"));
-                    } else if (stepElement.getChildren().get(0).getName().equals("skipped")) {
-                        isSkipped = true;
-                    }
-                }
-            }
-        }
-    }
-
-    private Optional<Long> convertToLong(String time) {
-        if(time != null) {
-            Double value = Double.parseDouble(time);
-            return Optional.of(Math.round(value * 1000));
-        }
-        return null;
+        List<String> lines = element.getChild("system-out")
+                .map(systemOut -> Arrays.stream(systemOut.getText().split("\n")).map(String::trim)
+                        .filter(line -> !line.isEmpty()).collect(Collectors.toList()))
+                .orElse(new ArrayList<>());
+        stepResults = lines.stream().allMatch(line -> STEP_RESULT.matcher(line).matches()) ? lines : new ArrayList<>();
+        failure = element.getChild("failure")
+                .map(f -> f.getText().isEmpty() && f.getAttribute("message") != null ? f.getAttribute("message") : f.getText())
+                .orElse(null);
+        // e.g. a hook failed: the testcase failed, but none of its steps
+        failedOutsideSteps = (element.getChild("failure").isPresent() || element.getChild("error").isPresent())
+                && stepResults.stream().noneMatch(line -> toStatus(line) == Status.FAILED);
+        nextStepResult = 0;
+        outlineIndex = 0;
     }
 
     @Override
     public Optional<String> getFeatureName(OctaneFeatureLocator... octaneFeatureLocator) {
-        return Optional.empty();
+        return Optional.ofNullable(element.getAttribute("classname"));
     }
 
     @Override
     public Optional<String> getFeatureFile() {
-        return findFeatureFile();
+        return Optional.empty();
     }
 
+    /**
+     * @return the name of the scenario or scenario outline that the testcase is named after, null if there is none
+     */
     @Override
     public String getScenarioName(OctaneFeature feature, OctaneFeatureLocator... octaneFeatureLocator) {
-        String featureName = feature.getName();
-        String featureNameWithDash = featureName.replaceAll(" ", "-");
-        featureNameWithDash = featureNameWithDash.substring(0, 1).toLowerCase() + featureNameWithDash.substring(1);
-        String elementName = element.getAttribute("name");
-        String scenarioNameFromElement = elementName.replace(featureNameWithDash.toLowerCase(), "").substring(1);
-        for (OctaneScenario scenario : feature.getScenarios()) {
-            String currentScenarioName = scenario.getOutlineName();
-            String changedScenarioName = currentScenarioName.replace(" ", "-").replace(" ", "");
-            if (changedScenarioName.equalsIgnoreCase(scenarioNameFromElement)) {
-                return scenario.getName();
-            }
-
-        }
-        return null;
+        Optional<OctaneScenario> scenario = findScenario(feature);
+        outlineIndex = scenario.map(OctaneScenario::getOutlineIndex).orElse(0);
+        return scenario.map(OctaneScenario::getName).orElse(null);
     }
 
     @Override
-    public void fillStep(OctaneStep octaneStep) {
-        String stepWithKeyWord = octaneStep.getCompleteStepName();
-        if(failureStep != null && failureStep.equals(stepWithKeyWord)) {
-            octaneStep.setStatus(Status.FAILED);
-            octaneStep.setErrorMessage(errorMessage);
-            if(failureDuration != null && failureDuration.isPresent()) {
-                octaneStep.setDuration(failureDuration.get());
-            }
-        } else if (passedStepWithDuration.containsKey(stepWithKeyWord)) {
-            octaneStep.setStatus(Status.PASSED);
-            if (passedStepWithDuration.get(stepWithKeyWord) != null) {
-                octaneStep.setDuration(passedStepWithDuration.get(stepWithKeyWord).get());
-            }
-        } else if (isSkipped) {
-            octaneStep.setStatus(Status.SKIPPED);
-        }
+    public OptionalInt getOutlineIndex() {
+        return outlineIndex > 0 ? OptionalInt.of(outlineIndex) : OptionalInt.empty();
     }
 
-    public Optional<String> findFeatureFile() {
-        Element propertiesElements = element.getChild("properties").get();
-        for (Element property: propertiesElements.getChildren()){
-                if (property.getAttribute("name").equals("URI")) {
-                    return Optional.of(property.getAttribute("value"));
+    private Optional<OctaneScenario> findScenario(OctaneFeature feature) {
+        String name = element.getAttribute("name");
+        for (FeatureChild child : feature.getGherkinDocument().getFeature().get().getChildren()) {
+            if (child.getScenario().isPresent()) {
+                Optional<OctaneScenario> scenario = findScenario(feature, name, "", child.getScenario().get());
+                if (scenario.isPresent()) {
+                    return scenario;
                 }
-
+            }
+            if (child.getRule().isPresent()) {
+                Rule rule = child.getRule().get();
+                for (RuleChild ruleChild : rule.getChildren()) {
+                    if (ruleChild.getScenario().isPresent()) {
+                        Optional<OctaneScenario> scenario = findScenario(feature, name, rule.getName(), ruleChild.getScenario().get());
+                        if (scenario.isPresent()) {
+                            return scenario;
+                        }
+                    }
+                }
+            }
         }
         return Optional.empty();
     }
 
+    private static Optional<OctaneScenario> findScenario(OctaneFeature feature, String name, String ruleName, Scenario scenario) {
+        String scenarioName = join(ruleName, scenario.getName());
+        if (scenario.getExamples().isEmpty()) {
+            return scenarioName.equals(name) ? feature.findScenario(scenario.getName(), 0) : Optional.empty();
+        }
+        int outlineIndex = 0;
+        for (int e = 0; e < scenario.getExamples().size(); e++) {
+            Examples examples = scenario.getExamples().get(e);
+            for (int r = 0; r < examples.getTableBody().size(); r++) {
+                outlineIndex++;
+                String exampleName = join(scenarioName, examples.getName(), "#" + (e + 1) + "." + (r + 1));
+                if (name.equals(exampleName) || name.startsWith(exampleName + ": ")) {
+                    return feature.findScenario(scenario.getName(), outlineIndex);
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static String join(String... names) {
+        return Arrays.stream(names).filter(name -> !name.isEmpty()).collect(Collectors.joining(" - "));
+    }
+
+    /**
+     * Sets the status of the step from the next step line.
+     */
+    @Override
+    public void fillStep(OctaneStep octaneStep) {
+        if (failedOutsideSteps) {
+            System.err.println("Scenario \"" + element.getAttribute("name")
+                    + "\" failed outside its steps, its steps are reported as skipped");
+            octaneStep.setStatus(Status.SKIPPED);
+            return;
+        }
+        String stepResult = nextStepResult < stepResults.size() ? stepResults.get(nextStepResult++) : "";
+        if (!stepResult.startsWith(octaneStep.getCompleteStepName() + "..")) {
+            System.err.println("Step \"" + octaneStep.getCompleteStepName() + "\" of scenario \""
+                    + element.getAttribute("name") + "\" is not in the report, it is reported as skipped");
+            octaneStep.setStatus(Status.SKIPPED);
+            return;
+        }
+        octaneStep.setStatus(toStatus(stepResult));
+        if (octaneStep.getStatus() == Status.FAILED) {
+            octaneStep.setErrorMessage(failure == null || failure.isEmpty()
+                    ? "The step is " + stepResult.substring(stepResult.lastIndexOf('.') + 1) : failure);
+        }
+    }
+
+    private static Status toStatus(String stepResult) {
+        switch (stepResult.substring(stepResult.lastIndexOf('.') + 1)) {
+            case "passed":
+                return Status.PASSED;
+            case "skipped":
+            case "unknown":
+                return Status.SKIPPED;
+            default:
+                return Status.FAILED;
+        }
+    }
+
+    @Override
     public String getTestCaseElementName() {
-        return "testsuite";
+        return "testcase";
     }
 }

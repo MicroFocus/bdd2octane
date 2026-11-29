@@ -34,6 +34,7 @@ package com.microfocus.bdd.api;
  import com.microfocus.bdd.OctaneFeatureLocator;
 
  import java.util.Optional;
+ import java.util.OptionalInt;
 
 public interface BddFrameworkHandler {
 
@@ -73,6 +74,16 @@ public interface BddFrameworkHandler {
     String getScenarioName(OctaneFeature feature, OctaneFeatureLocator... octaneFeatureLocator);
 
     /**
+     *  This method is invoked after getScenarioName. If the XML element identifies the Examples row of a scenario
+     *  outline, the implementation returns the position of that row, counted from 1 across all the Examples of the
+     *  outline. Otherwise, the rows of an outline are matched in the order of the XML elements.
+     * @return the outline index of the Examples row
+     */
+    default OptionalInt getOutlineIndex() {
+        return OptionalInt.empty();
+    }
+
+    /**
      *  This method is invoked to get back the status of the OctaneStep, the implementation should set correct Status
      *  based on the XML element, and in case of failure, set the errorMessage as well.
      *  If the duration is available in XML element, the implementation also should set it by invoking setDuration.
@@ -83,7 +94,6 @@ public interface BddFrameworkHandler {
 
     /**
      * @return the XML element name of a scenario, most of bdd frameworks use "testcase"
-     * cucumber-js uses "testsuite"
      */
     String getTestCaseElementName();
 

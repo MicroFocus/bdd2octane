@@ -8,7 +8,7 @@ This tool is configured as a build step before the "ALM Octane Cucumber test rep
 
 The following frameworks are currently supported out-of-the-box: 
 - cucumber-js
-  > verfied versions: 4.2.1, 5.1.0, 6.0.5, 7.3.0
+  > tested version: 13.3.0, with the built-in junit formatter (since bdd2octane 1.1.14)
 - php-behat
   > verified versions: 3.8.1
 - python-radish
@@ -61,13 +61,17 @@ SpecFlow test result injection is supported via the use of a template file for r
 
 ### Notes on Cucumber-js handler
 
-* Cucumber-js using the Gherkin library to parse the feature file. For Cucumber-js version 6.x and below, it uses the Gherkin
-  library in version 5 or below which does not support the keyword "Example". 
-  If a feature file contains "Example" as keyword, the program will throw an error.
-  It is recommended to use "Scenario" instead of "Example" as the scenario keyword to avoid this error.
-* "Example" keyword was added to the Gherkin library in version 6.0.13 on 9/25
-  2018 [Gherkin library changelog](https://github.com/cucumber/common/blob/main/gherkin/CHANGELOG.md#6013---2018-09-25).
-  Cucumber-js version 7 and above applies the updated Gherkin library and won't have this problem.
+* The handler reads the report of the built-in junit formatter of Cucumber-js, for example
+  `cucumber-js --format junit:reports/junit.xml`: one testcase per scenario or Examples row, with the step results
+  in system-out. The report of the `cucumber-junit` converter (one testsuite per scenario), used with Cucumber-js 7
+  and earlier, is no longer supported.
+* The report has no feature file path, so scenarios are matched to feature files by feature name. Feature names must be
+  unique among the feature files.
+* The report has no step durations, so steps are reported with a duration of 0.
+* A scenario that failed outside its steps, for example in a Before or After hook, is reported with skipped steps and
+  a warning, because the Octane result can only report failures of steps.
+* A failed BeforeAll or AfterAll hook is reported as a testcase of no scenario. It is skipped with a message, so
+  Octane does not show the hook failure.
 
 ### Notes on Cucumber-jvm handler
 * If **useFileNameCompatibleName** is enabled, the space character in a feature name is replaced with underscore(_) in JUnit report,
