@@ -10,7 +10,7 @@ The following frameworks are currently supported out-of-the-box:
 - cucumber-js
   > tested version: 13.3.0, with the built-in junit formatter (since bdd2octane 1.1.14)
 - php-behat
-  > verified versions: 3.8.1
+  > tested version: 4.1.1, with the junit formatter (since bdd2octane 1.1.14)
 - python-radish
   > verified versions: 0.13.2, 0.13.4 
 - python-behave
@@ -95,6 +95,19 @@ SpecFlow test result injection is supported via the use of a template file for r
   last step if all of them passed, or on the first step if the report has no step results. If the scenario has no steps,
   the conversion fails with an error.
 * The report does not record the failure of a before_feature or after_feature hook.
+
+### Notes on PHP-behat handler
+
+* The handler reads the report of the junit formatter of Behat, for example `behat --format=junit --out=reports/junit`.
+* The report has no step results or durations. The failed step is the step named in the failure message, the steps
+  before it are reported as passed and the steps after it as skipped, with a duration of 0. Of repeated steps with the
+  same keyword and text, the first one is reported as failed.
+* An Examples row is identified by its name, which has the values of the row, and by its failed step. Rows with the same
+  name are matched in the order of the report.
+* The failure of a hook before the steps, for example BeforeScenario or BeforeFeature, is reported on the first step,
+  and the failure of a hook after the steps on the last step. If the scenario has no steps, the conversion fails with
+  an error.
+* The report does not record the failure of a BeforeStep or AfterStep hook.
 
 ### Notes on Cucumber-jvm handler
 * If **useFileNameCompatibleName** is enabled, the space character in a feature name is replaced with underscore(_) in JUnit report,

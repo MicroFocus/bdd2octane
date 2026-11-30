@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="default">
+  <testsuite name="Latest basics" file="features/basics.feature" tests="9" skipped="0" failures="4" errors="2" time="0.010">
+    <testcase name="All steps pass" classname="Latest basics" status="passed" time="0.004" file="features/basics.feature" line="10"></testcase>
+    <testcase name="Middle step fails" classname="Latest basics" status="failed" time="0.001" file="features/basics.feature" line="15">
+      <failure message="When a step that fails with &quot;middle step failure&quot;: middle step failure (RuntimeException)"></failure>
+    </testcase>
+    <testcase name="Step raises an error" classname="Latest basics" status="failed" time="0.001" file="features/basics.feature" line="20">
+      <failure message="When a step that raises an error: unexpected error (LogicException)"></failure>
+    </testcase>
+    <testcase name="Undefined step" classname="Latest basics" status="undefined" time="0.001" file="features/basics.feature" line="25">
+      <error message="When a step without any definition" type="undefined"></error>
+    </testcase>
+    <testcase name="Pending step" classname="Latest basics" status="pending" time="0.001" file="features/basics.feature" line="30">
+      <error message="When a pending step: TODO: write pending definition" type="pending"></error>
+    </testcase>
+    <testcase name="Ambiguous step" classname="Latest basics" status="failed" time="0.001" file="features/basics.feature" line="35">
+      <failure message="When an ambiguous step: Ambiguous match of &quot;an ambiguous step&quot;:&#10;to `an ambiguous step` from FeatureContext::anAmbiguousStep()&#10;to `/^an ambiguous step$/` from FeatureContext::anAmbiguousStepAgain()"></failure>
+    </testcase>
+    <testcase name="Repeated identical steps" classname="Latest basics" status="failed" time="0.001" file="features/basics.feature" line="41">
+      <failure message="And the counter is incremented: counter incremented more than once (RuntimeException)"></failure>
+    </testcase>
+    <testcase name="Data table and doc string" classname="Latest basics" status="passed" time="0.001" file="features/basics.feature" line="53"></testcase>
+    <testcase name="Shared scenario name" classname="Latest basics" status="passed" time="0.000" file="features/basics.feature" line="57"></testcase>
+  </testsuite>
+  <testsuite name="Latest hooks" file="features/hooks.feature" tests="2" skipped="1" failures="0" errors="0" time="0.001">
+    <testcase name="Before hook fails" classname="Latest hooks" status="skipped" time="0.000" file="features/hooks.feature" line="6">
+      <failure message="BeforeScenario: before hook failure (RuntimeException)" type="setup"></failure>
+    </testcase>
+    <testcase name="After hook fails" classname="Latest hooks" status="passed" time="0.000" file="features/hooks.feature" line="11">
+      <failure message="AfterScenario: after hook failure (RuntimeException)" type="teardown"></failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Latest outlines" file="features/outlines.feature" tests="6" skipped="0" failures="3" errors="0" time="0.004">
+    <testcase name="Eating 5 of 12 cucumbers #1" classname="Latest outlines" status="passed" time="0.001" file="features/outlines.feature" line="9"></testcase>
+    <testcase name="Eating 5 of 20 cucumbers #2" classname="Latest outlines" status="failed" time="0.001" file="features/outlines.feature" line="9">
+      <failure message="Then I should have 14 cucumbers: 15 != 14 (RuntimeException)"></failure>
+    </testcase>
+    <testcase name="Eating 1 of 100 cucumbers #1" classname="Latest outlines" status="passed" time="0.001" file="features/outlines.feature" line="9"></testcase>
+    <testcase name="Eating 5 of 12 cucumbers #2" classname="Latest outlines" status="failed" time="0.001" file="features/outlines.feature" line="9">
+      <failure message="Then I should have 8 cucumbers: 7 != 8 (RuntimeException)"></failure>
+    </testcase>
+    <testcase name="Shared scenario name" classname="Latest outlines" status="failed" time="0.000" file="features/outlines.feature" line="23">
+      <failure message="Then a step that fails with &quot;same name in another feature&quot;: same name in another feature (RuntimeException)"></failure>
+    </testcase>
+    <testcase name="Counting cucumbers #1" classname="Latest outlines" status="passed" time="0.000" file="features/outlines.feature" line="27"></testcase>
+  </testsuite>
+  <testsuite name="Latest rules" file="features/rules.feature" tests="2" skipped="0" failures="1" errors="0" time="0.001">
+    <testcase name="Rule scenario fails" classname="Latest rules" status="failed" time="0.001" file="features/rules.feature" line="12">
+      <failure message="Then a step that fails with &quot;rule failure&quot;: rule failure (RuntimeException)"></failure>
+    </testcase>
+    <testcase name="Rule scenario passes" classname="Latest rules" status="passed" time="0.000" file="features/rules.feature" line="17"></testcase>
+  </testsuite>
+</testsuites>

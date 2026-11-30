@@ -109,6 +109,8 @@ public class Bdd2OctaneHandlerITCase extends Bdd2OctaneITCase {
                 {Framework.CUCUMBER_RUBY, "src/test/resources/cucumber-ruby/12.0.1/reports/*.xml", "src/test/resources/cucumber-ruby/12.0.1/features/*.feature", "separateResults/cucumber-ruby-12.0.1-final.xml", "**/separateResults/standard-cucumber-ruby-12.0.1-final.xml"},
                 //python-behave 1.3.3 reports
                 {Framework.PYTHON_BEHAVE, "src/test/resources/python-behave/1.3.3/reports/*.xml", "src/test/resources/python-behave/1.3.3/features/*.feature", "separateResults/python-behave-1.3.3-final.xml", "**/separateResults/standard-python-behave-1.3.3-final.xml"},
+                //php-behat 4.1.1 report
+                {Framework.PHP_BEHAT, "src/test/resources/php-behat/4.1.1/reports/*.xml", "src/test/resources/php-behat/4.1.1/features/*.feature", "separateResults/php-behat-4.1.1-final.xml", "**/separateResults/standard-php-behat-4.1.1-final.xml"},
         });
 
     }
