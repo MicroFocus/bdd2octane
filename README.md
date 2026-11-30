@@ -19,7 +19,7 @@ The following frameworks are currently supported out-of-the-box:
   > verifed versions: 2.0.0 - 7.0.0, 7.23.0  
   > unsupported version: 1.2.6
 - cucumber-ruby
-  > verified versions: 4.0.0, 5.0.0, 6.0.0, 7.0.0
+  > tested version: 12.0.1, with the junit formatter (since bdd2octane 1.1.14)
 
 You can add your own framework by implementing the interface: [BddFrameworkHandler](./src/main/java/com/microfocus/bdd/api/BddFrameworkHandler.java)
 SpecFlow test result injection is supported via the use of a template file for report generation. See https://marketplace.opentext.com/appdelivery/content/alm-octane-bdd-automation-with-specflow.
@@ -72,6 +72,17 @@ SpecFlow test result injection is supported via the use of a template file for r
   a warning, because the Octane result can only report failures of steps.
 * A failed BeforeAll or AfterAll hook is reported as a testcase of no scenario. It is skipped with a message, so
   Octane does not show the hook failure.
+
+### Notes on Cucumber-ruby handler
+
+* The handler reads the report of the junit formatter of Cucumber-ruby, for example
+  `cucumber --format junit --out reports/junit`.
+* The report has no step results or durations. The failed step is the step at the line of the failure message, the
+  steps before it are reported as passed and the steps after it as skipped. Steps are reported with a duration of 0.
+* An Examples row is identified by its values. Rows with the same values are matched in the order of the report, so in
+  a report of only some of them, for example a rerun, a result can be assigned to another row with the same values.
+* A scenario that failed outside its steps, for example in a Before or After hook, is reported with skipped steps and
+  a warning, because the Octane result can only report failures of steps.
 
 ### Notes on Cucumber-jvm handler
 * If **useFileNameCompatibleName** is enabled, the space character in a feature name is replaced with underscore(_) in JUnit report,

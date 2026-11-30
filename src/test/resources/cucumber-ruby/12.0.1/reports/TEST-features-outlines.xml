@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite failures="3" errors="0" skipped="0" tests="6" time="0.007207" name="Latest outlines">
+<testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers (outline example : | 12 | 5 | 7 |)" time="0.001102">
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers (outline example : | 20 | 5 | 14 |)" time="0.001262">
+  <failure message="failed Eating &lt;eat&gt; of &lt;start&gt; cucumbers (outline example : | 20 | 5 | 14 |)" type="failed">
+    <![CDATA[Scenario Outline: Eating <eat> of <start> cucumbers
+
+Example row: | 20 | 5 | 14 |
+
+Message:
+]]>
+    <![CDATA[15 != 14 (RuntimeError)
+./features/step_definitions/steps.rb:55:in `"I should have {int} cucumbers"'
+features/outlines.feature:14:9:in `I should have 14 cucumbers']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers (outline example : | 100 | 1 | 99 |)" time="0.001071">
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers (outline example : | 12 | 5 | 8 |)" time="0.001290">
+  <failure message="failed Eating &lt;eat&gt; of &lt;start&gt; cucumbers (outline example : | 12 | 5 | 8 |)" type="failed">
+    <![CDATA[Scenario Outline: Eating <eat> of <start> cucumbers
+
+Example row: | 12 | 5 | 8 |
+
+Message:
+]]>
+    <![CDATA[7 != 8 (RuntimeError)
+./features/step_definitions/steps.rb:55:in `"I should have {int} cucumbers"'
+features/outlines.feature:19:9:in `I should have 8 cucumbers']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest outlines" name="Shared scenario name" time="0.001354">
+  <failure message="failed Shared scenario name" type="failed">
+    <![CDATA[Scenario: Shared scenario name
+
+Then a step that fails with "same name in another feature"
+
+Message:
+]]>
+    <![CDATA[same name in another feature (RuntimeError)
+./features/step_definitions/steps.rb:14:in `"a step that fails with {string}"'
+features/outlines.feature:23:in `a step that fails with "same name in another feature"']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest outlines" name="Counting cucumbers (outline example : | 3 |)" time="0.001129">
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+</testsuite>

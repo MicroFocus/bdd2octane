@@ -105,6 +105,8 @@ public class Bdd2OctaneHandlerITCase extends Bdd2OctaneITCase {
                 {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/junit5/*.xml", "src/test/resources/features/junit5/*.feature", "separateResults/cucumber-jvm-final19.xml", "**/separateResults/standard-cucumber-jvm-final19.xml"},
                 //empty feature name - fallback to scenario name lookup
                 {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/empty-feature-name/TEST-empty-feature-name.xml", "src/test/resources/features/feature_name_is_empty.feature", "separateResults/cucumber-jvm-final20.xml", "**/separateResults/standard-cucumber-jvm-final20.xml"},
+                //cucumber-ruby 12.0.1 reports
+                {Framework.CUCUMBER_RUBY, "src/test/resources/cucumber-ruby/12.0.1/reports/*.xml", "src/test/resources/cucumber-ruby/12.0.1/features/*.feature", "separateResults/cucumber-ruby-12.0.1-final.xml", "**/separateResults/standard-cucumber-ruby-12.0.1-final.xml"},
         });
 
     }
