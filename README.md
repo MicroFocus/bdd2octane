@@ -14,7 +14,7 @@ The following frameworks are currently supported out-of-the-box:
 - python-radish
   > verified versions: 0.13.2, 0.13.4 
 - python-behave
-  > verified versions: 1.2.5, 1.2.6
+  > tested version: 1.3.3, with the JUnit reporter (since bdd2octane 1.1.14)
 - cucumber-jvm
   > verifed versions: 2.0.0 - 7.0.0, 7.23.0  
   > unsupported version: 1.2.6
@@ -83,6 +83,18 @@ SpecFlow test result injection is supported via the use of a template file for r
   a report of only some of them, for example a rerun, a result can be assigned to another row with the same values.
 * A scenario that failed outside its steps, for example in a Before or After hook, is reported with skipped steps and
   a warning, because the Octane result can only report failures of steps.
+
+### Notes on Python-behave handler
+
+* The handler reads the report of the JUnit reporter of behave, for example
+  `behave features --junit --junit-directory reports/junit`. The status and duration of each step are read from the
+  scenario text in system-out.
+* An Examples row is identified by the `@<examples>.<row>` of its name, as in the default
+  `scenario_outline_annotation_schema`. With another schema, the rows are matched in the order of the report.
+* The failure of a before_scenario or after_scenario hook is reported on the first step that did not pass, or on the
+  last step if all of them passed, or on the first step if the report has no step results. If the scenario has no steps,
+  the conversion fails with an error.
+* The report does not record the failure of a before_feature or after_feature hook.
 
 ### Notes on Cucumber-jvm handler
 * If **useFileNameCompatibleName** is enabled, the space character in a feature name is replaced with underscore(_) in JUnit report,
