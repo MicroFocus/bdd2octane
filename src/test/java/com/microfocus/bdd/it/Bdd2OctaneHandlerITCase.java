@@ -111,6 +111,10 @@ public class Bdd2OctaneHandlerITCase extends Bdd2OctaneITCase {
                 {Framework.PYTHON_BEHAVE, "src/test/resources/python-behave/1.3.3/reports/*.xml", "src/test/resources/python-behave/1.3.3/features/*.feature", "separateResults/python-behave-1.3.3-final.xml", "**/separateResults/standard-python-behave-1.3.3-final.xml"},
                 //php-behat 4.1.1 report
                 {Framework.PHP_BEHAT, "src/test/resources/php-behat/4.1.1/reports/*.xml", "src/test/resources/php-behat/4.1.1/features/*.feature", "separateResults/php-behat-4.1.1-final.xml", "**/separateResults/standard-php-behat-4.1.1-final.xml"},
+                //cucumber-jvm 8.1.0 reports of the junit plugin, and of Surefire 3.6.1 with JUnit 5 and with JUnit 4
+                {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/8.1.0/reports/cucumber.xml", "src/test/resources/cucumber-jvm/8.1.0/features/*.feature", "separateResults/cucumber-jvm-8.1.0-final.xml", "**/separateResults/standard-cucumber-jvm-8.1.0-final.xml"},
+                {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/8.1.0/reports/surefire-junit5/*.xml", "src/test/resources/cucumber-jvm/8.1.0/features/*.feature", "separateResults/cucumber-jvm-8.1.0-surefire-junit5-final.xml", "**/separateResults/standard-cucumber-jvm-8.1.0-surefire-junit5-final.xml"},
+                {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/8.1.0/reports/surefire-junit4/*.xml", "src/test/resources/cucumber-jvm/8.1.0/features/*.feature", "separateResults/cucumber-jvm-8.1.0-surefire-junit4-final.xml", "**/separateResults/standard-cucumber-jvm-8.1.0-surefire-junit4-final.xml"},
         });
 
     }

@@ -16,8 +16,7 @@ The following frameworks are currently supported out-of-the-box:
 - python-behave
   > tested version: 1.3.3, with the JUnit reporter (since bdd2octane 1.1.14)
 - cucumber-jvm
-  > verifed versions: 2.0.0 - 7.0.0, 7.23.0  
-  > unsupported version: 1.2.6
+  > tested version: 8.1.0, with the junit plugin, and with Maven Surefire 3.6.1 and JUnit 4 or JUnit 5 (since bdd2octane 1.1.14)
 - cucumber-ruby
   > tested version: 12.0.1, with the junit formatter (since bdd2octane 1.1.14)
 
@@ -122,3 +121,17 @@ It is required to enable the "pretty" option of Cucumber-jvm. This tool will par
   currently the handler doesn't support this configuration.
 
 * When using JUnit 5.x, you must configure the system property `cucumber.junit-platform.naming-strategy=long` to ensure proper test naming. Refer to the [official documentation for integration details with Maven Surefire and Gradle](https://github.com/cucumber/cucumber-jvm/blob/main/cucumber-junit-platform-engine/README.md#maven-surefire-and-gradle).
+
+* The handler reads the report of the junit plugin, for example `cucumber.plugin=junit:target/cucumber.xml`, and the
+  Surefire reports of the JUnit 4 and JUnit 5 runners. The junit plugin report has the status of each step. With a
+  Surefire report, the failed step is read from the failure, and the steps before it are reported as passed. The
+  reports have no step durations, so steps are reported with a duration of 0.
+* Surefire 3.5.3 and later write the class of the runner as classname. With JUnit 5, the feature is then found by the
+  name of the long naming strategy, which starts with the feature name. With JUnit 4, it is found by the location of
+  the scenario that the "pretty" plugin writes to \<system-out>.
+* An Examples row is identified by its numbers in the name, for example `#1.2`, or with JUnit 4 by its line in the
+  output of the "pretty" plugin.
+* If a scenario failed, but no failed step can be read from the report, for example because a hook or the setup of
+  the test failed, all its steps are reported as skipped and a warning is printed. A failed scenario is never reported
+  as passed. To read the failed step from a Surefire report, keep the `trimStackTrace` option of Surefire `false`,
+  which is its default.
