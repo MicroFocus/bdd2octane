@@ -83,9 +83,9 @@ None]]></error_message>
             </scenario>
             <scenario name="Some another scenario 2">
                 <steps>
-                    <step name="Given a global administrator named &quot;Greg&quot;" duration="0" status="skipped"/>
-                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="0" status="skipped"/>
-                    <step name="* a customer named &quot;Wilson&quot;" duration="0" status="skipped"/>
+                    <step name="Given a global administrator named &quot;Greg&quot;" duration="0" status="passed"/>
+                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="0" status="passed"/>
+                    <step name="* a customer named &quot;Wilson&quot;" duration="1000000" status="passed"/>
                     <step name="Given first rule administrator named &quot;RG&quot;" duration="0" status="skipped"></step>
                     <step name="* a blog named &quot;RG's anti-tax rants&quot;" duration="0" status="skipped"></step>
                     <step name="* a customer named &quot;RYBZ&quot;" duration="0" status="skipped"></step>
@@ -104,27 +104,27 @@ this is comment
             <scenario name="feeding a cow &lt;name&gt; yum yum yum" outlineIndex="1">
                 <steps>
                     <step name="Given a global administrator named &quot;Greg&quot;" duration="0" status="passed"/>
-                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="0" status="passed"/>
+                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="1000000" status="passed"/>
                     <step name="* a customer named &quot;Wilson&quot;" duration="0" status="passed"/>
                     <step name="Given first rule administrator named &quot;RG&quot;" duration="0" status="passed"></step>
                     <step name="* a blog named &quot;RG's anti-tax rants&quot;" duration="0" status="passed"></step>
                     <step name="* a customer named &quot;RYBZ&quot;" duration="0" status="passed"></step>
                     <step name="Given the cow weighs 450 kg" duration="0" status="passed"/>
-                    <step name="When we calculate the feeding requirements" duration="0" status="passed"/>
+                    <step name="When we calculate the feeding requirements" duration="1000000" status="passed"/>
                     <step name="Then the energy should be 26500 MJ" duration="0" status="passed"/>
                 </steps>
             </scenario>
             <scenario name="feeding a cow &lt;name&gt; yum yum yum" outlineIndex="2">
                 <steps>
                     <step name="Given a global administrator named &quot;Greg&quot;" duration="0" status="passed"/>
-                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="0" status="passed"/>
+                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="1000000" status="passed"/>
                     <step name="* a customer named &quot;Wilson&quot;" duration="0" status="passed"/>
                     <step name="Given first rule administrator named &quot;RG&quot;" duration="0" status="passed"></step>
                     <step name="* a blog named &quot;RG's anti-tax rants&quot;" duration="0" status="passed"></step>
                     <step name="* a customer named &quot;RYBZ&quot;" duration="0" status="passed"></step>
-                    <step name="Given the cow weighs 500 kg" duration="0" status="passed"/>
+                    <step name="Given the cow weighs 500 kg" duration="1000000" status="passed"/>
                     <step name="When we calculate the feeding requirements" duration="0" status="passed"/>
-                    <step name="Then the energy should be 29500 MJ" duration="0" status="passed"/>
+                    <step name="Then the energy should be 29500 MJ" duration="1000000" status="passed"/>
                 </steps>
             </scenario>
         </scenarios>
@@ -206,9 +206,9 @@ None]]></error_message>
             </scenario>
             <scenario name="Some another scenario 2">
                 <steps>
-                    <step name="Given a global administrator named &quot;Greg&quot;" duration="0" status="skipped"/>
-                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="0" status="skipped"/>
-                    <step name="* a customer named &quot;Wilson&quot;" duration="0" status="skipped"/>
+                    <step name="Given a global administrator named &quot;Greg&quot;" duration="0" status="passed"/>
+                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="0" status="passed"/>
+                    <step name="* a customer named &quot;Wilson&quot;" duration="1000000" status="passed"/>
                     <step name="Given first rule administrator named &quot;RG&quot;" duration="0" status="skipped"></step>
                     <step name="* a blog named &quot;RG's anti-tax rants&quot;" duration="0" status="skipped"></step>
                     <step name="* a customer named &quot;RYBZ&quot;" duration="0" status="skipped"></step>
@@ -224,27 +224,27 @@ None]]></error_message>
             <scenario name="feeding a cow &lt;name&gt; yum yum yum" outlineIndex="1">
                 <steps>
                     <step name="Given a global administrator named &quot;Greg&quot;" duration="0" status="passed"/>
-                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="0" status="passed"/>
+                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="1000000" status="passed"/>
                     <step name="* a customer named &quot;Wilson&quot;" duration="0" status="passed"/>
                     <step name="Given first rule administrator named &quot;RG&quot;" duration="0" status="passed"></step>
                     <step name="* a blog named &quot;RG's anti-tax rants&quot;" duration="0" status="passed"></step>
                     <step name="* a customer named &quot;RYBZ&quot;" duration="0" status="passed"></step>
                     <step name="Given the cow weighs 450 kg" duration="0" status="passed"/>
-                    <step name="When we calculate the feeding requirements" duration="0" status="passed"/>
+                    <step name="When we calculate the feeding requirements" duration="1000000" status="passed"/>
                     <step name="Then the energy should be 26500 MJ" duration="0" status="passed"/>
                 </steps>
             </scenario>
             <scenario name="feeding a cow &lt;name&gt; yum yum yum" outlineIndex="2">
                 <steps>
                     <step name="Given a global administrator named &quot;Greg&quot;" duration="0" status="passed"/>
-                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="0" status="passed"/>
+                    <step name="* a blog named &quot;Greg's anti-tax rants&quot;" duration="1000000" status="passed"/>
                     <step name="* a customer named &quot;Wilson&quot;" duration="0" status="passed"/>
                     <step name="Given first rule administrator named &quot;RG&quot;" duration="0" status="passed"></step>
                     <step name="* a blog named &quot;RG's anti-tax rants&quot;" duration="0" status="passed"></step>
                     <step name="* a customer named &quot;RYBZ&quot;" duration="0" status="passed"></step>
-                    <step name="Given the cow weighs 500 kg" duration="0" status="passed"/>
+                    <step name="Given the cow weighs 500 kg" duration="1000000" status="passed"/>
                     <step name="When we calculate the feeding requirements" duration="0" status="passed"/>
-                    <step name="Then the energy should be 29500 MJ" duration="0" status="passed"/>
+                    <step name="Then the energy should be 29500 MJ" duration="1000000" status="passed"/>
                 </steps>
             </scenario>
         </scenarios>

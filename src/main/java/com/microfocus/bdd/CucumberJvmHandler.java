@@ -33,18 +33,35 @@ package com.microfocus.bdd;
 
 
 import com.microfocus.bdd.api.*;
+import io.cucumber.messages.types.Examples;
 import io.cucumber.messages.types.FeatureChild;
 import io.cucumber.messages.types.Rule;
 import io.cucumber.messages.types.RuleChild;
+import io.cucumber.messages.types.Scenario;
+import io.cucumber.messages.types.TableRow;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
  public class CucumberJvmHandler implements BddFrameworkHandler {
+    // a step result that the junit plugin writes to system-out: "Given a step...........passed"
+    private static final Pattern STEP_RESULT = Pattern.compile(".+\\.\\.(passed|failed|skipped|pending|undefined|ambiguous|unknown)");
+    private static final List<String> FAILED_STATUSES = Arrays.asList("failed", "pending", "undefined", "ambiguous");
+    // the location of the scenario that the pretty plugin writes to system-out: "# classpath:features/a.feature:12"
+    private static final Pattern SCENARIO_LOCATION = Pattern.compile("# (\\S+?\\.feature):(\\d+)");
+    // the numbers of the Examples and of the row at the end of the name of an Examples row: "#1.2", "#1.2: pickle name"
+    private static final Pattern EXAMPLE_ROW = Pattern.compile("#(\\d+)\\.(\\d+)(?:: .*)?$");
+    private static final Pattern UNDEFINED_STEP = Pattern.compile("The step [\"'](.*)[\"'] is undefined");
+    private static final Pattern AMBIGUOUS_STEP = Pattern.compile("^\"(.*)\" matches more than one step definition");
+    // Surefire 3.5.3 and later write the class of the runner as classname
+    private static final Pattern CLASS_NAME = Pattern.compile("[\\w$]+(\\.[\\w$]+)*");
 
     private Element element;
     private String errorMessage;
@@ -53,6 +70,12 @@ import java.util.stream.Collectors;
     private String failedLineNum;
     private boolean isSkipped = false;
     private String systemErrors;
+    private final List<String> stepResults = new ArrayList<>();
+    // the message of the failure or error element
+    private String failureMessage;
+    private long scenarioLine;
+    private int nextStep;
+    private int outlineIndex;
 
     @Override
     public String getName() {
@@ -62,23 +85,66 @@ import java.util.stream.Collectors;
     @Override
     public void setElement(Element element) {
         this.element = element;
+        readFailure();
+        element.getChild("system-out").ifPresent(systemOut -> {
+            String text = systemOut.getText();
+            List<String> lines = Arrays.stream(text.split("\n")).map(String::trim).filter(line -> !line.isEmpty())
+                    .collect(Collectors.toList());
+            if (!lines.isEmpty() && lines.stream().allMatch(line -> STEP_RESULT.matcher(line).matches())) {
+                stepResults.addAll(lines);
+            }
+            Matcher location = SCENARIO_LOCATION.matcher(text);
+            if (location.find()) {
+                scenarioLine = Long.parseLong(location.group(2));
+                if (featureFile == null && CLASS_NAME.matcher(element.getAttribute("classname")).matches()) {
+                    featureFile = location.group(1);
+                }
+            }
+        });
+        Optional<Element> failure = element.getChildren().stream()
+                .filter(child -> child.getName().equals("failure") || child.getName().equals("error")).findFirst();
+        if (failure.isPresent()) {
+            String text = failure.get().getText();
+            String message = failure.get().getAttribute("message");
+            failureMessage = text.isEmpty() && message != null ? message : text;
+        }
+    }
+
+    private static String status(String stepResult) {
+        return stepResult.substring(stepResult.lastIndexOf('.') + 1);
+    }
+
+    private void readFailure() {
         if (!element.getChildren().isEmpty()) {
             Element child = element.getChildren().get(0);
             String childName = child.getName();
             if (childName.equals("error") && ("io.cucumber.junit.UndefinedThrowable".equals(child.getAttribute("type")) ||
-                    "io.cucumber.junit.UndefinedStepException".equals(child.getAttribute("type")))) {
+                    "io.cucumber.junit.UndefinedStepException".equals(child.getAttribute("type")) ||
+                    "io.cucumber.junit.platform.engine.UndefinedStepException".equals(child.getAttribute("type")))) {
                 /* sample error
                 <error message="The step &quot;nothing happened&quot; is undefined" type="io.cucumber.junit.UndefinedThrowable">io.cucumber.junit.UndefinedThrowable: The step &quot;nothing happened&quot; is undefined</error>
                 <error message="The step &apos;yet another action&apos; is undefined" type="io.cucumber.junit.UndefinedStepException">(for version io.cucumber 7.0.0)
                 */
 
                 errorMessage = child.getAttribute("message");
-                int firstIndex = errorMessage.indexOf('\"');
-                int lastIndex = errorMessage.lastIndexOf('\"');
-                failedStep = errorMessage.substring(firstIndex + 1, lastIndex);
+                Matcher undefinedStep = UNDEFINED_STEP.matcher(errorMessage);
+                if (undefinedStep.find()) {
+                    failedStep = undefinedStep.group(1);
+                } else {
+                    int firstIndex = errorMessage.indexOf('\"');
+                    int lastIndex = errorMessage.lastIndexOf('\"');
+                    failedStep = errorMessage.substring(firstIndex + 1, lastIndex);
+                }
                 return;
             }
-            if (childName.equals("failure") || childName.equals("error")) {
+            if ("io.cucumber.core.runner.AmbiguousStepDefinitionsException".equals(child.getAttribute("type"))) {
+                // the ambiguous step did not run, the stack trace has no location of it
+                errorMessage = child.getText();
+                Matcher ambiguousStep = AMBIGUOUS_STEP.matcher(String.valueOf(child.getAttribute("message")));
+                if (ambiguousStep.find()) {
+                    failedStep = ambiguousStep.group(1);
+                }
+            } else if (childName.equals("failure") || childName.equals("error")) {
 
                 /* sample call stack
 StackTrace:
@@ -213,11 +279,27 @@ java.lang.AssertionError
                     int lastIndex = classnamePart.lastIndexOf("-");
                     classnamePart = classnamePart.substring(0, lastIndex).trim();
                 } else {
-                    return Optional.of(classname);
+                    return Optional.of(findFeatureNameInName(octaneFeatureLocator[0]).orElse(classname));
                 }
             }
         }
         return Optional.of(classname);
+    }
+
+    // Surefire 3.5.3 and later write the class of the runner as classname, then with the long naming strategy of JUnit 5
+    // the name starts with the feature name: "Feature - Scenario"
+    private Optional<String> findFeatureNameInName(OctaneFeatureLocator octaneFeatureLocator) {
+        String name = element.getAttribute("name");
+        for (int end = name.lastIndexOf(" - "); end > 0; end = name.lastIndexOf(" - ", end - 1)) {
+            try {
+                if (octaneFeatureLocator.getOctaneFeatureByName(name.substring(0, end)).isPresent()) {
+                    return Optional.of(name.substring(0, end));
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
@@ -227,6 +309,62 @@ java.lang.AssertionError
 
     @Override
     public String getScenarioName(OctaneFeature feature, OctaneFeatureLocator... octaneFeatureLocator) {
+        String scenarioName = findScenarioName(feature, octaneFeatureLocator);
+        if (scenarioName != null) {
+            outlineIndex = findOutlineIndex(feature, scenarioName);
+            if (failureMessage != null && !reportsFailedStep(feature.getScenarios(scenarioName))) {
+                // e.g. a hook or the setup of the test failed: the steps are reported as skipped, never as passed
+                System.err.println("Scenario \"" + element.getAttribute("name")
+                        + "\" failed outside its steps, its steps are reported as skipped");
+                isSkipped = true;
+                stepResults.clear();
+            }
+        }
+        return scenarioName;
+    }
+
+    private boolean reportsFailedStep(List<OctaneScenario> scenarios) {
+        if (!stepResults.isEmpty()) {
+            return stepResults.stream().anyMatch(stepResult -> FAILED_STATUSES.contains(status(stepResult)));
+        }
+        return scenarios.stream().filter(scenario -> outlineIndex == 0 || scenario.getOutlineIndex() == outlineIndex)
+                .anyMatch(scenario -> scenario.getSteps().stream().anyMatch(this::isFailedStep));
+    }
+
+    private int findOutlineIndex(OctaneFeature feature, String scenarioName) {
+        List<Scenario> scenarios = new ArrayList<>();
+        for (FeatureChild child : feature.getGherkinDocument().getFeature().get().getChildren()) {
+            child.getScenario().ifPresent(scenarios::add);
+            child.getRule().ifPresent(rule -> rule.getChildren().forEach(ruleChild -> ruleChild.getScenario().ifPresent(scenarios::add)));
+        }
+        return scenarios.stream().filter(scenario -> scenario.getName().equals(scenarioName)).findFirst()
+                .map(scenario -> findOutlineIndex(scenario.getExamples())).orElse(0);
+    }
+
+    // the index of the row among the rows of all the Examples, by its numbers in the name or by its line in system-out
+    private int findOutlineIndex(List<Examples> examples) {
+        Matcher row = EXAMPLE_ROW.matcher(element.getAttribute("name"));
+        boolean hasRowNumbers = row.find();
+        int index = 0;
+        for (int e = 0; e < examples.size(); e++) {
+            List<TableRow> rows = examples.get(e).getTableBody();
+            for (int r = 0; r < rows.size(); r++) {
+                index++;
+                if (hasRowNumbers ? Integer.parseInt(row.group(1)) == e + 1 && Integer.parseInt(row.group(2)) == r + 1
+                        : rows.get(r).getLocation().getLine() == scenarioLine) {
+                    return index;
+                }
+            }
+        }
+        return 0;
+    }
+
+    @Override
+    public OptionalInt getOutlineIndex() {
+        return outlineIndex > 0 ? OptionalInt.of(outlineIndex) : OptionalInt.empty();
+    }
+
+    private String findScenarioName(OctaneFeature feature, OctaneFeatureLocator... octaneFeatureLocator) {
         String sceName = element.getAttribute("name");
         if (!feature.getScenarios(sceName).isEmpty()) {
             return sceName;
@@ -241,7 +379,7 @@ java.lang.AssertionError
             if (featureNameOpt.isPresent()) {
                 String featureName = featureNameOpt.get();
                 if (sceName.startsWith(featureName + " - ")) {
-                    sceName = sceName.split(featureName + " - ")[1].trim();
+                    sceName = sceName.substring((featureName + " - ").length()).trim();
                     // check matching scenario after removing feature name from element
                     for (OctaneScenario sce : feature.getScenarios()) {
                         if (sceName.startsWith(sce.getOutlineName())) {
@@ -274,7 +412,7 @@ java.lang.AssertionError
                             }
                             //check with scenario under rule after removing rule part from element value
                             if(sceNamePart.startsWith(rule.getName() + " - ")){
-                                String ruleScenarioPart = sceNamePart.split(rule.getName() + " - ")[1].trim();
+                                String ruleScenarioPart = sceNamePart.substring((rule.getName() + " - ").length()).trim();
                                 for (RuleChild rChild : rule.getChildren()) {
                                     if (rChild.getScenario().isPresent() &&
                                             rChild.getScenario().get().getName().equals(ruleScenarioPart)) {
@@ -327,6 +465,11 @@ java.lang.AssertionError
 
     @Override
     public void fillStep(OctaneStep octaneStep) {
+        int stepIndex = nextStep++;
+        if (!stepResults.isEmpty() && (failureMessage != null || isSkipped)) {
+            fillStepFromResult(octaneStep, stepIndex);
+            return;
+        }
         if (isSkipped) {
             octaneStep.setStatus(Status.SKIPPED);
             return;
@@ -335,26 +478,43 @@ java.lang.AssertionError
             octaneStep.setStatus(Status.PASSED);
             return;
         }
-        if (octaneStep.getName().equals(failedStep)) {
-            octaneStep.setStatus(Status.FAILED);
-            if(octaneStep.getAddSystemErrors() && systemErrors!= null && !systemErrors.isEmpty()){
-                octaneStep.setErrorMessage(errorMessage + "\n" +
-                        "-------------------------------\n" +
-                        "SYSTEM-ERRORS:\n"+systemErrors);
-            } else {
-                octaneStep.setErrorMessage(errorMessage);
-            }
-        } else if((octaneStep.getKeyword() + " " + octaneStep.getName()).equals(failedStep)){
-            octaneStep.setStatus(Status.FAILED);
-            if(octaneStep.getAddSystemErrors() && systemErrors!= null && !systemErrors.isEmpty()){
-                octaneStep.setErrorMessage(errorMessage + "\n" +
-                        "-------------------------------\n" +
-                        "SYSTEM-ERRORS:\n"+systemErrors);
-            } else {
-                octaneStep.setErrorMessage(errorMessage);
-            }
+        if (isFailedStep(octaneStep)) {
+            setFailed(octaneStep, errorMessage);
         } else {
             octaneStep.setStatus(Status.PASSED);
+        }
+    }
+
+    private boolean isFailedStep(OctaneStep octaneStep) {
+        return octaneStep.getName().equals(failedStep) || (octaneStep.getKeyword() + " " + octaneStep.getName()).equals(failedStep);
+    }
+
+    private void fillStepFromResult(OctaneStep octaneStep, int stepIndex) {
+        String stepResult = stepIndex < stepResults.size() ? stepResults.get(stepIndex) : "";
+        if (!stepResult.startsWith(octaneStep.getCompleteStepName() + "..")) {
+            System.err.println("Step \"" + octaneStep.getCompleteStepName() + "\" of scenario \"" + element.getAttribute("name")
+                    + "\" is not in the report, it is reported as skipped");
+            octaneStep.setStatus(Status.SKIPPED);
+            return;
+        }
+        String status = status(stepResult);
+        if (status.equals("passed")) {
+            octaneStep.setStatus(Status.PASSED);
+        } else if (FAILED_STATUSES.contains(status)) {
+            setFailed(octaneStep, failureMessage == null || failureMessage.isEmpty() ? "The step is " + status : failureMessage);
+        } else {
+            octaneStep.setStatus(Status.SKIPPED);
+        }
+    }
+
+    private void setFailed(OctaneStep octaneStep, String message) {
+        octaneStep.setStatus(Status.FAILED);
+        if (octaneStep.getAddSystemErrors() && systemErrors != null && !systemErrors.isEmpty()) {
+            octaneStep.setErrorMessage(message + "\n" +
+                    "-------------------------------\n" +
+                    "SYSTEM-ERRORS:\n" + systemErrors);
+        } else {
+            octaneStep.setErrorMessage(message);
         }
     }
 

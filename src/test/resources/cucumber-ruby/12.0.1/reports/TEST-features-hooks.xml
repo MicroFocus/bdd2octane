@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite failures="2" errors="0" skipped="0" tests="2" time="0.002480" name="Latest hooks">
+<testcase classname="Latest hooks" name="Before hook fails" time="0.001365">
+  <failure message="failed Before hook fails" type="failed">
+    <![CDATA[Scenario: Before hook fails
+
+Before hook at features/support/hooks.rb:1
+
+Message:
+]]>
+    <![CDATA[before hook failure (RuntimeError)
+./features/support/hooks.rb:2:in `Before']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest hooks" name="After hook fails" time="0.001116">
+  <failure message="failed After hook fails" type="failed">
+    <![CDATA[Scenario: After hook fails
+
+After hook at features/support/hooks.rb:5
+
+Message:
+]]>
+    <![CDATA[after hook failure (RuntimeError)
+./features/support/hooks.rb:6:in `After']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+</testsuite>

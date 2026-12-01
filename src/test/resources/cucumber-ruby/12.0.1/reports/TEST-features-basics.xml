@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite failures="6" errors="0" skipped="1" tests="10" time="0.017095" name="Latest basics">
+<testcase classname="Latest basics" name="All steps pass" time="0.001639">
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest basics" name="Middle step fails" time="0.001986">
+  <failure message="failed Middle step fails" type="failed">
+    <![CDATA[Scenario: Middle step fails
+
+When a step that fails with "middle step failure"
+
+Message:
+]]>
+    <![CDATA[middle step failure (RuntimeError)
+./features/step_definitions/steps.rb:14:in `"a step that fails with {string}"'
+features/basics.feature:14:in `a step that fails with "middle step failure"']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest basics" name="Step raises an error" time="0.001540">
+  <failure message="failed Step raises an error" type="failed">
+    <![CDATA[Scenario: Step raises an error
+
+When a step that raises an error
+
+Message:
+]]>
+    <![CDATA[unexpected error (TypeError)
+./features/step_definitions/steps.rb:18:in `"a step that raises an error"'
+features/basics.feature:19:in `a step that raises an error']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest basics" name="Undefined step" time="0.001627">
+  <failure message="undefined Undefined step" type="undefined">
+    <![CDATA[Scenario: Undefined step
+
+When a step without any definition
+
+Message:
+]]>
+    <![CDATA[Undefined step: "a step without any definition" (Cucumber::Core::Test::Result::Undefined)
+features/basics.feature:24:in `a step without any definition']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest basics" name="Pending step" time="0.001405">
+  <failure message="pending Pending step" type="pending">
+    <![CDATA[Scenario: Pending step
+
+When a pending step
+
+Message:
+]]>
+    <![CDATA[TODO (Cucumber::Pending)
+./features/step_definitions/steps.rb:22:in `"a pending step"'
+features/basics.feature:29:in `a pending step']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest basics" name="Ambiguous step" time="0.003583">
+  <failure message="ambiguous Ambiguous step" type="ambiguous">
+    <![CDATA[Scenario: Ambiguous step
+
+When an ambiguous step
+
+Message:
+]]>
+    <![CDATA[Ambiguous match of "an ambiguous step":
+
+features/step_definitions/steps.rb:58:in `"an ambiguous step"'
+features/step_definitions/steps.rb:60:in `/^an ambiguous step$/'
+
+You can run again with --guess to make Cucumber be more smart about it
+ (Cucumber::Core::Test::Result::Ambiguous)
+features/basics.feature:34:in `an ambiguous step']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest basics" name="Skipped scenario" time="0.001540">
+  <skipped/>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest basics" name="Repeated identical steps" time="0.001554">
+  <failure message="failed Repeated identical steps" type="failed">
+    <![CDATA[Scenario: Repeated identical steps
+
+And the counter is incremented
+
+Message:
+]]>
+    <![CDATA[counter incremented more than once (RuntimeError)
+./features/step_definitions/steps.rb:31:in `"the counter is incremented"'
+features/basics.feature:45:in `the counter is incremented']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest basics" name="Data table and doc string" time="0.001306">
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest basics" name="Shared scenario name" time="0.000914">
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+</testsuite>

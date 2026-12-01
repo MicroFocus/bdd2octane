@@ -1,0 +1,161 @@
+<testsuite name="basics.Latest basics" tests="9" errors="4" failures="1" skipped="1" time="0.264533" timestamp="2026-11-30T10:21:23.550144" hostname="05e925fbf31b"><testcase classname="basics.Latest basics" name="All steps pass" status="passed" time="0.25089"><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: All steps pass
+    Given the background is ready ... passed in 0.000s
+    Given a passing step ... passed in 0.000s
+    When another passing step ... passed in 0.250s
+    Then a final passing step ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="basics.Latest basics" name="Middle step fails" status="failed" time="0.000507"><failure type="AssertionError" message="middle step failure">
+<![CDATA[
+Failing step: When a step that fails with "middle step failure" ... failed in 0.000s
+Location: features/basics.feature:14
+ASSERT FAILED: middle step failure]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Middle step fails
+    Given the background is ready ... passed in 0.000s
+    Given a passing step ... passed in 0.000s
+    When a step that fails with "middle step failure" ... failed in 0.000s
+    Then a final passing step ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="basics.Latest basics" name="Step raises an error" status="error" time="0.001255"><error type="TypeError" message="unexpected error">
+<![CDATA[
+Failing step: When a step that raises an error ... error in 0.001s
+Location: features/basics.feature:19
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/behave/model.py", line 1991, in run
+    match.run(runner.context)
+  File "/usr/local/lib/python3.11/site-packages/behave/matchers.py", line 105, in run
+    self.func(context, *args, **kwargs)
+  File "features/steps/steps.py", line 27, in error_step
+    raise TypeError('unexpected error')
+TypeError: unexpected error
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Step raises an error
+    Given the background is ready ... passed in 0.000s
+    Given a passing step ... passed in 0.000s
+    When a step that raises an error ... error in 0.001s
+    Then a final passing step ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+
+Captured stdout:
+output captured before the error
+
+]]>
+</system-out></testcase><testcase classname="basics.Latest basics" name="Undefined step" status="error" time="0.000273"><error type="NoneType" message="None">
+<![CDATA[
+Failing step: When a step without any definition ... undefined in 0.000s
+Location: features/basics.feature:24
+None]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Undefined step
+    Given the background is ready ... passed in 0.000s
+    Given a passing step ... passed in 0.000s
+    When a step without any definition ... undefined in 0.000s
+    Then a final passing step ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="basics.Latest basics" name="Pending step" status="error" time="0.000365"><error type="StepNotImplementedError" message="a pending step">
+<![CDATA[
+Failing step: When a pending step ... pending in 0.000s
+Location: features/basics.feature:29
+ERROR: StepNotImplementedError: a pending step]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Pending step
+    Given the background is ready ... passed in 0.000s
+    Given a passing step ... passed in 0.000s
+    When a pending step ... pending in 0.000s
+    Then a final passing step ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="basics.Latest basics" name="Skipped scenario" status="skipped" time="0.009445"><skipped /><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Skipped scenario
+    Given the background is ready ... passed in 0.009s
+    Given a passing step ... passed in 0.000s
+    When a step that skips the scenario ... skipped in 0.000s
+    Then a final passing step ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="basics.Latest basics" name="Repeated identical steps" status="error" time="0.001"><error type="RuntimeError" message="counter incremented more than once">
+<![CDATA[
+Failing step: And the counter is incremented ... error in 0.001s
+Location: features/basics.feature:40
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/behave/model.py", line 1991, in run
+    match.run(runner.context)
+  File "/usr/local/lib/python3.11/site-packages/behave/matchers.py", line 105, in run
+    self.func(context, *args, **kwargs)
+  File "features/steps/steps.py", line 44, in increment_counter
+    raise RuntimeError('counter incremented more than once')
+RuntimeError: counter incremented more than once
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Repeated identical steps
+    Given the background is ready ... passed in 0.000s
+    Given a passing step ... passed in 0.000s
+    When the counter is incremented ... passed in 0.000s
+    And the counter is incremented ... error in 0.001s
+    Then a final passing step ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="basics.Latest basics" name="Data table and doc string" status="passed" time="0.000479"><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Data table and doc string
+    Given the background is ready ... passed in 0.000s
+    Given the following cucumbers: ... passed in 0.000s
+      | colour | count |
+      | green  | 3     |
+      | red    | 1     |
+    And the following note: ... passed in 0.000s
+      """
+      Line one with <xml> & "quotes"
+      Line two
+      """
+    Then the cucumber count is 4 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="basics.Latest basics" name="Shared scenario name" status="passed" time="0.000317"><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Shared scenario name
+    Given the background is ready ... passed in 0.000s
+    Given a passing step ... passed in 0.000s
+    Then a final passing step ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

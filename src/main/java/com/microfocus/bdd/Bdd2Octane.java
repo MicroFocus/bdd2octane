@@ -147,7 +147,10 @@ public class Bdd2Octane {
                         }
 
                         //3. Merge steps into a scenario.
-                        Optional<OctaneScenario> scenario = octaneFeature.findScenarioAndUpdateOutlineIndex(scenarioName);
+                        OptionalInt outlineIndex = bddFrameworkHandler.getOutlineIndex();
+                        Optional<OctaneScenario> scenario = outlineIndex.isPresent()
+                                ? octaneFeature.findScenario(scenarioName, outlineIndex.getAsInt())
+                                : octaneFeature.findScenarioAndUpdateOutlineIndex(scenarioName);
                         if (!scenario.isPresent()) {
                             System.err.println("cannot find scenario: " + scenarioName + " from feature");
                             skipped++;

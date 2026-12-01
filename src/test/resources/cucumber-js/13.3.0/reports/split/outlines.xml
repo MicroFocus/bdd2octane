@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<testsuite name="Cucumber" time="0.023" tests="6" skipped="0" failures="3" errors="0" timestamp="2026-11-29T12:51:21.838Z">
+  <testcase classname="Latest outlines" name="Eating &lt;eat> of &lt;start> cucumbers - Few - #1.1: Eating 5 of 12 cucumbers" time="0.002">
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given there are 12 cucumbers................................................passed
+When I eat 5 cucumbers......................................................passed
+Then I should have 7 cucumbers..............................................passed]]></system-out>
+  </testcase>
+  <testcase classname="Latest outlines" name="Eating &lt;eat> of &lt;start> cucumbers - Few - #1.2: Eating 5 of 20 cucumbers" time="0.003">
+    <failure type="AssertionError" message="Expected values to be strictly equal:&#xA;&#xA;15 !== 14&#xA;"><![CDATA[AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+15 !== 14
+
+    + expected - actual
+
+    -15
+    +14
+
+    at World.<anonymous> (/work/features/step_definitions/steps.js:84:10)]]></failure>
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given there are 20 cucumbers................................................passed
+When I eat 5 cucumbers......................................................passed
+Then I should have 14 cucumbers.............................................failed]]></system-out>
+  </testcase>
+  <testcase classname="Latest outlines" name="Eating &lt;eat> of &lt;start> cucumbers - Many - #2.1: Eating 1 of 100 cucumbers" time="0.001">
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given there are 100 cucumbers...............................................passed
+When I eat 1 cucumbers......................................................passed
+Then I should have 99 cucumbers.............................................passed]]></system-out>
+  </testcase>
+  <testcase classname="Latest outlines" name="Eating &lt;eat> of &lt;start> cucumbers - Many - #2.2: Eating 5 of 12 cucumbers" time="0.001">
+    <failure type="AssertionError" message="Expected values to be strictly equal:&#xA;&#xA;7 !== 8&#xA;"><![CDATA[AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+7 !== 8
+
+    + expected - actual
+
+    -7
+    +8
+
+    at World.<anonymous> (/work/features/step_definitions/steps.js:84:10)]]></failure>
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given there are 12 cucumbers................................................passed
+When I eat 5 cucumbers......................................................passed
+Then I should have 8 cucumbers..............................................failed]]></system-out>
+  </testcase>
+  <testcase classname="Latest outlines" name="Shared scenario name" time="0.001">
+    <failure type="AssertionError" message="same name in another feature"><![CDATA[AssertionError [ERR_ASSERTION]: same name in another feature
+    at World.<anonymous> (/work/features/step_definitions/steps.js:37:10)]]></failure>
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given a passing step........................................................passed
+Then a step that fails with "same name in another feature"..................failed]]></system-out>
+  </testcase>
+  <testcase classname="Latest outlines" name="Counting cucumbers - #1.1" time="0.001">
+    <system-out><![CDATA[Given the background is ready...............................................passed
+Given there are 3 cucumbers.................................................passed
+Then the cucumber count is 3................................................passed]]></system-out>
+  </testcase>
+</testsuite>

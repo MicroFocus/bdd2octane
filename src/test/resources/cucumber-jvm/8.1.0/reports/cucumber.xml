@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="0.267" tests="18" skipped="1" failures="10" errors="0" timestamp="2026-12-01T13:28:00.212961520Z">
+<testcase classname="Latest basics" name="All steps pass" time="0.003">
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When another passing step...................................................passed
+Then a final passing step...................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Latest basics" name="Middle step fails" time="0.004">
+<failure type="java.lang.AssertionError" message="middle step failure">
+<![CDATA[java.lang.AssertionError: middle step failure
+	at sample.StepDefinitions.aStepThatFailsWith(StepDefinitions.java:40)
+	at ✽.a step that fails with "middle step failure"(classpath:features/basics.feature:14)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When a step that fails with "middle step failure"...........................failed
+Then a final passing step...................................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Latest basics" name="Step raises an error" time="0.0">
+<failure type="java.lang.IllegalStateException" message="unexpected error">
+<![CDATA[java.lang.IllegalStateException: unexpected error
+	at sample.StepDefinitions.aStepThatRaisesAnError(StepDefinitions.java:45)
+	at ✽.a step that raises an error(classpath:features/basics.feature:19)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When a step that raises an error............................................failed
+Then a final passing step...................................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Latest basics" name="Undefined step" time="0.0">
+<failure/>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When a step without any definition..........................................undefined
+Then a final passing step...................................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Latest basics" name="Pending step" time="0.002">
+<failure type="io.cucumber.java.PendingException" message="TODO: implement me">
+<![CDATA[io.cucumber.java.PendingException: TODO: implement me
+	at sample.StepDefinitions.aPendingStep(StepDefinitions.java:58)
+	at ✽.a pending step(classpath:features/basics.feature:29)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When a pending step.........................................................pending
+Then a final passing step...................................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Latest basics" name="Ambiguous step" time="0.0">
+<failure type="io.cucumber.core.runner.AmbiguousStepDefinitionsException" message="&quot;an ambiguous step&quot; matches more than one step definition:
+  &quot;^an ambiguous step$&quot; in sample.StepDefinitions.anAmbiguousStepAgain()
+  &quot;an ambiguous step&quot; in sample.StepDefinitions.anAmbiguousStep()">
+<![CDATA[io.cucumber.core.runner.AmbiguousStepDefinitionsException: "an ambiguous step" matches more than one step definition:
+  "^an ambiguous step$" in sample.StepDefinitions.anAmbiguousStepAgain()
+  "an ambiguous step" in sample.StepDefinitions.anAmbiguousStep()
+	at io.cucumber.core.runner.CachingGlue.findStepDefinitionMatch(CachingGlue.java:483)
+	at io.cucumber.core.runner.CachingGlue.stepDefinitionMatch(CachingGlue.java:452)
+	at io.cucumber.core.runner.Runner.matchStepToStepDefinition(Runner.java:257)
+	at io.cucumber.core.runner.Runner.createTestStepsForPickleSteps(Runner.java:237)
+	at io.cucumber.core.runner.Runner.createTestCaseForPickle(Runner.java:219)
+	at io.cucumber.core.runner.Runner.runPickle(Runner.java:90)
+	at io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.lambda$runTestCase$4(CucumberEngineExecutionContext.java:120)
+	at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$8(CucumberExecutionContext.java:149)
+	at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:24)
+	at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:149)
+	at io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.runTestCase(CucumberEngineExecutionContext.java:117)
+	at io.cucumber.junit.platform.engine.CucumberTestDescriptor$PickleDescriptor.execute(CucumberTestDescriptor.java:308)
+	at io.cucumber.junit.platform.engine.CucumberTestDescriptor$PickleDescriptor.execute(CucumberTestDescriptor.java:249)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.suite.engine.SuiteLauncher.execute(SuiteLauncher.java:65)
+	at org.junit.platform.suite.engine.SuiteTestDescriptor.executeTests(SuiteTestDescriptor.java:212)
+	at org.junit.platform.suite.engine.SuiteTestDescriptor.execute(SuiteTestDescriptor.java:178)
+	at org.junit.platform.suite.engine.SuiteTestEngine.execute(SuiteTestEngine.java:80)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When an ambiguous step......................................................ambiguous
+Then a final passing step...................................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Latest basics" name="Skipped scenario" time="0.0">
+<skipped>
+<![CDATA[org.opentest4j.TestAbortedException: skipped from a step
+	at sample.StepDefinitions.aStepThatSkipsTheScenario(StepDefinitions.java:63)
+	at ✽.a step that skips the scenario(classpath:features/basics.feature:39)
+]]>
+</skipped>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When a step that skips the scenario.........................................skipped
+Then a final passing step...................................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Latest basics" name="Repeated identical steps" time="0.0">
+<failure type="java.lang.IllegalStateException" message="counter incremented more than once">
+<![CDATA[java.lang.IllegalStateException: counter incremented more than once
+	at sample.StepDefinitions.theCounterIsIncremented(StepDefinitions.java:69)
+	at ✽.the counter is incremented(classpath:features/basics.feature:45)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+When the counter is incremented.............................................passed
+And the counter is incremented..............................................failed
+Then a final passing step...................................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Latest basics" name="Data table and doc string" time="0.004">
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given the following cucumbers:..............................................passed
+And the following note:.....................................................passed
+Then the cucumber count is 4................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Latest basics" name="Shared scenario name" time="0.0">
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+Then a final passing step...................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers - Few - #1.1: Eating 5 of 12 cucumbers" time="0.0">
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given there are 12 cucumbers................................................passed
+When I eat 5 cucumbers......................................................passed
+Then I should have 7 cucumbers..............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers - Few - #1.2: Eating 5 of 20 cucumbers" time="0.0">
+<failure type="java.lang.AssertionError" message="15 != 14">
+<![CDATA[java.lang.AssertionError: 15 != 14
+	at sample.StepDefinitions.theCucumberCountIs(StepDefinitions.java:89)
+	at ✽.I should have 14 cucumbers(classpath:features/outlines.feature:9)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given there are 20 cucumbers................................................passed
+When I eat 5 cucumbers......................................................passed
+Then I should have 14 cucumbers.............................................failed
+]]></system-out>
+</testcase>
+<testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers - Many - #2.1: Eating 1 of 100 cucumbers" time="0.0">
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given there are 100 cucumbers...............................................passed
+When I eat 1 cucumbers......................................................passed
+Then I should have 99 cucumbers.............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers - Many - #2.2: Eating 5 of 12 cucumbers" time="0.0">
+<failure type="java.lang.AssertionError" message="7 != 8">
+<![CDATA[java.lang.AssertionError: 7 != 8
+	at sample.StepDefinitions.theCucumberCountIs(StepDefinitions.java:89)
+	at ✽.I should have 8 cucumbers(classpath:features/outlines.feature:9)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given there are 12 cucumbers................................................passed
+When I eat 5 cucumbers......................................................passed
+Then I should have 8 cucumbers..............................................failed
+]]></system-out>
+</testcase>
+<testcase classname="Latest outlines" name="Shared scenario name" time="0.0">
+<failure type="java.lang.AssertionError" message="same name in another feature">
+<![CDATA[java.lang.AssertionError: same name in another feature
+	at sample.StepDefinitions.aStepThatFailsWith(StepDefinitions.java:40)
+	at ✽.a step that fails with "same name in another feature"(classpath:features/outlines.feature:23)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+Then a step that fails with "same name in another feature"..................failed
+]]></system-out>
+</testcase>
+<testcase classname="Latest outlines" name="Counting cucumbers - #1.1" time="0.001">
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given there are 3 cucumbers.................................................passed
+Then the cucumber count is 3................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Latest rules" name="First rule - Rule scenario fails" time="0.0">
+<failure type="java.lang.AssertionError" message="rule failure">
+<![CDATA[java.lang.AssertionError: rule failure
+	at sample.StepDefinitions.aStepThatFailsWith(StepDefinitions.java:40)
+	at ✽.a step that fails with "rule failure"(classpath:features/rules.feature:12)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a rule background step................................................passed
+Given a passing step........................................................passed
+Then a step that fails with "rule failure"..................................failed
+]]></system-out>
+</testcase>
+<testcase classname="Latest rules" name="Second rule - Rule scenario passes" time="0.0">
+<system-out><![CDATA[
+Given the background is ready...............................................passed
+Given a passing step........................................................passed
+Then a final passing step...................................................passed
+]]></system-out>
+</testcase>
+</testsuite>

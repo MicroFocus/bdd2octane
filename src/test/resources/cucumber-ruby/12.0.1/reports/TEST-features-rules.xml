@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite failures="1" errors="0" skipped="0" tests="2" time="0.007467" name="Latest rules">
+<testcase classname="Latest rules" name="Rule scenario fails" time="0.006420">
+  <failure message="failed Rule scenario fails" type="failed">
+    <![CDATA[Scenario: Rule scenario fails
+
+Then a step that fails with "rule failure"
+
+Message:
+]]>
+    <![CDATA[rule failure (RuntimeError)
+./features/step_definitions/steps.rb:14:in `"a step that fails with {string}"'
+features/rules.feature:12:in `a step that fails with "rule failure"']]>
+  </failure>
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+<testcase classname="Latest rules" name="Rule scenario passes" time="0.001047">
+  <system-out>
+    <![CDATA[]]>
+  </system-out>
+  <system-err>
+    <![CDATA[]]>
+  </system-err>
+</testcase>
+</testsuite>
