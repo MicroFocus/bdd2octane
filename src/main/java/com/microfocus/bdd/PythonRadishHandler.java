@@ -42,6 +42,9 @@ public class PythonRadishHandler implements BddFrameworkHandler {
 
     private Element element;
     private List<String> errorSteps; //report may contains only 1 error step
+    // the failure lists the executed steps, the failed one is the last: it can repeat an earlier step
+    private int errorStepOccurrence;
+    private int errorStepMatches;
     private Boolean isSkippedElement;
     private String errorMessage;
 
@@ -55,12 +58,15 @@ public class PythonRadishHandler implements BddFrameworkHandler {
         this.element = element;
         // add logic for failed message check
         errorSteps = new ArrayList<>();
+        errorStepMatches = 0;
         isSkippedElement = false;
         if(!element.getChildren().isEmpty()) {
             for(Element stepElement: element.getChildren()) {
                 if(stepElement.getName().equals("failure")) {
-                    errorSteps.add(stepElement.getAttribute("message"));
+                    String errorStep = stepElement.getAttribute("message");
+                    errorSteps.add(errorStep);
                     errorMessage = stepElement.getText();
+                    errorStepOccurrence = (int) Arrays.stream(errorMessage.split("\n")).filter(line -> line.equals(errorStep)).count();
                 }else if(stepElement.getName().equals("skipped")){
                     isSkippedElement = true;
                 }
@@ -89,9 +95,27 @@ public class PythonRadishHandler implements BddFrameworkHandler {
             String elementScenarioRow = scenarioOutLineSuffixMatcher.group();
             //remove - row 0
             String elementScenarioNameWithoutRow = elementScenarioName.replace(elementScenarioRow, "");
-            return elementScenarioNameWithoutRow;
+            return skipIfFailedStepIsNotFound(feature, elementScenarioNameWithoutRow);
         }
-        return elementScenarioName;
+        return skipIfFailedStepIsNotFound(feature, elementScenarioName);
+    }
+
+    // a failed scenario is never reported as passed: if its failed step is not in the feature file, e.g. the file changed after the run, all its steps are skipped
+    private String skipIfFailedStepIsNotFound(OctaneFeature feature, String scenarioName) {
+        if (!errorSteps.isEmpty()) {
+            List<OctaneScenario> scenarios = feature.getScenarios(scenarioName);
+            // Bdd2Octane fills the only scenario with the name, or else the first one that is not merged yet, e.g. the next Examples row
+            Optional<OctaneScenario> scenario = scenarios.size() == 1
+                    ? Optional.of(scenarios.get(0)) : scenarios.stream().filter(s -> !s.isMerged()).findFirst();
+            String errorStep = errorSteps.get(errorSteps.size() - 1);
+            if (scenario.isPresent() && scenario.get().getSteps().stream()
+                    .filter(step -> step.getCompleteStepName().equals(errorStep)).count() < Math.max(errorStepOccurrence, 1)) {
+                System.err.println("Scenario \"" + element.getAttribute("name")
+                        + "\" failed, but its failed step is not found in the feature file, its steps are reported as skipped");
+                isSkippedElement = true;
+            }
+        }
+        return scenarioName;
     }
 
     @Override
@@ -103,7 +127,7 @@ public class PythonRadishHandler implements BddFrameworkHandler {
         }
 
         String stepName = octaneStep.getCompleteStepName();
-        if (errorSteps.contains(stepName)) {
+        if (errorSteps.contains(stepName) && ++errorStepMatches >= errorStepOccurrence) {
             octaneStep.setStatus(Status.FAILED);
             octaneStep.setErrorMessage(errorMessage);
             return;

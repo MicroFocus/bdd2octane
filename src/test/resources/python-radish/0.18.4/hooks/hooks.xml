@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites time="0.000">
+  <testsuite name="Latest hooks" failures="0" errors="0" skipped="2" tests="2" time="0.001">
+    <testcase classname="Latest hooks" name="Before hook fails" time="0.000">
+      <skipped/>
+    </testcase>
+    <testcase classname="Latest hooks" name="After hook fails" time="0.000">
+      <skipped/>
+    </testcase>
+  </testsuite>
+</testsuites>

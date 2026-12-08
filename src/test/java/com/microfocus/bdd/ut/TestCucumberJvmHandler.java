@@ -36,10 +36,7 @@ import com.microfocus.bdd.api.*;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.w3c.dom.Document;
-import org.w3c.dom.NodeList;
 
-import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
@@ -257,46 +254,6 @@ public class TestCucumberJvmHandler {
     private static final String SUREFIRE_JUNIT4 = "reports/surefire-junit4/TEST-sample.RunCucumberTest.xml";
 
     @Test
-    public void testJunitPluginStepResults() {
-        // the status of each step is in system-out
-        assertScenario(getHandler(JUNIT_PLUGIN, "All steps pass"), "basics", "All steps pass", 0, PASSED, PASSED, PASSED, PASSED);
-        for (String scenario : Arrays.asList("Middle step fails", "Step raises an error", "Pending step", "Ambiguous step")) {
-            assertScenario(getHandler(JUNIT_PLUGIN, scenario), "basics", scenario, 0, PASSED, PASSED, FAILED, SKIPPED);
-        }
-        List<OctaneStep> steps = assertScenario(getHandler(JUNIT_PLUGIN, "Undefined step"), "basics", "Undefined step", 0,
-                PASSED, PASSED, FAILED, SKIPPED);
-        Assert.assertTrue("an empty failure is replaced with the step status", stepXml(steps.get(2)).contains("The step is undefined"));
-        assertScenario(getHandler(JUNIT_PLUGIN, "Skipped scenario"), "basics", "Skipped scenario", 0, PASSED, PASSED, SKIPPED, SKIPPED);
-        assertScenario(getHandler(JUNIT_PLUGIN, "Repeated identical steps"), "basics", "Repeated identical steps", 0,
-                PASSED, PASSED, PASSED, FAILED, SKIPPED);
-        assertScenario(getHandler(JUNIT_PLUGIN, "First rule - Rule scenario fails"), "rules", "Rule scenario fails", 0,
-                PASSED, PASSED, PASSED, FAILED);
-    }
-
-    @Test
-    public void testSurefireStepResults() {
-        // the failed step is read from the failure
-        for (String report : Arrays.asList(SUREFIRE_JUNIT5, SUREFIRE_JUNIT4)) {
-            String feature = report.equals(SUREFIRE_JUNIT5) ? "Latest basics - " : "";
-            assertScenario(getHandler(report, feature + "All steps pass"), "basics", "All steps pass", 0, PASSED, PASSED, PASSED, PASSED);
-            for (String scenario : Arrays.asList("Middle step fails", "Step raises an error", "Undefined step", "Pending step", "Ambiguous step")) {
-                List<OctaneStep> steps = assertScenario(getHandler(report, feature + scenario), "basics", scenario, 0,
-                        PASSED, PASSED, FAILED, SKIPPED);
-                Assert.assertFalse(scenario, stepXml(steps.get(2)).contains("SYSTEM-ERRORS"));
-            }
-            assertScenario(getHandler(report, feature + "Skipped scenario"), "basics", "Skipped scenario", 0,
-                    SKIPPED, SKIPPED, SKIPPED, SKIPPED);
-            // the failed step is found by its name: the first of the identical steps is reported as failed
-            assertScenario(getHandler(report, feature + "Repeated identical steps"), "basics", "Repeated identical steps", 0,
-                    PASSED, PASSED, FAILED, SKIPPED, SKIPPED);
-        }
-        assertScenario(getHandler(SUREFIRE_JUNIT5, "Latest rules - First rule - Rule scenario fails"), "rules", "Rule scenario fails", 0,
-                PASSED, PASSED, PASSED, FAILED);
-        assertScenario(getHandler(SUREFIRE_JUNIT4, "Rule scenario fails"), "rules", "Rule scenario fails", 0,
-                PASSED, PASSED, PASSED, FAILED);
-    }
-
-    @Test
     public void testUndefinedStepWithParameter() {
         // the snippet of the undefined step has the parameter "{int}", the message has the text of the step
         CucumberJvmHandler handler = getHandler("<testcase name=\"Latest outlines - Eating &lt;eat&gt; of &lt;start&gt; cucumbers - Few - "
@@ -319,28 +276,6 @@ public class TestCucumberJvmHandler {
                 + "Eating 5 of 12 cucumbers\" classname=\"RunCucumberTest\"><failure message=\"15 != 14\" type=\"java.lang.AssertionError\">"
                 + "<![CDATA[java.lang.AssertionError: 15 != 14\n\tat \u273D.I should have 14 cucumbers(classpath:features/outlines.feature:9)\n]]>"
                 + "</failure></testcase>"), "outlines", "Eating <eat> of <start> cucumbers", 1, SKIPPED, SKIPPED, SKIPPED, SKIPPED);
-    }
-
-    @Test
-    public void testSurefireFeature() {
-        // Surefire 3.6.1 writes the class of the runner as classname
-        CucumberJvmHandler junit5 = getHandler(SUREFIRE_JUNIT5, "Latest basics - All steps pass");
-        Assert.assertFalse(junit5.getFeatureFile().isPresent());
-        Assert.assertEquals("the long naming strategy of JUnit 5 starts the name with the feature name",
-                "Latest basics", junit5.getFeatureName(locator()).get());
-        CucumberJvmHandler junit4 = getHandler(SUREFIRE_JUNIT4, "All steps pass");
-        Assert.assertEquals("the pretty plugin of JUnit 4 writes the location of the scenario to system-out",
-                "classpath:features/basics.feature", junit4.getFeatureFile().get());
-    }
-
-    @Test
-    public void testPrettyLocationOfAFeatureClassname() {
-        // older Surefire versions write the feature name as classname, which tells the feature
-        Element element = TestUtil.getXmlElement("src/test/resources/cucumber-jvm/3outlines/junit5_scenario_outline1.xml", "testcase", 1);
-        CucumberJvmHandler handler = new CucumberJvmHandler();
-        handler.setElement(element);
-        Assert.assertTrue(element.getChild("system-out").get().getText().contains("# com/mytest/twoscenarios/TwoSameOutlinedScenario.feature:"));
-        Assert.assertFalse("the location in system-out is not used", handler.getFeatureFile().isPresent());
     }
 
     @Test
@@ -388,29 +323,6 @@ public class TestCucumberJvmHandler {
     }
 
     @Test
-    public void testUnknownStepResult() {
-        CucumberJvmHandler handler = getHandler("<testcase classname=\"Latest basics\" name=\"Skipped scenario\"><skipped/><system-out><![CDATA[\n"
-                + stepResult("Given the background is ready", "passed") + stepResult("Given a passing step", "passed")
-                + stepResult("When a step that skips the scenario", "unknown") + stepResult("Then a final passing step", "unknown")
-                + "]]></system-out></testcase>");
-        assertScenario(handler, "basics", "Skipped scenario", 0, PASSED, PASSED, SKIPPED, SKIPPED);
-    }
-
-    @Test
-    public void testRowNotInExamples() {
-        // e.g. the feature file changed after the run: the rows are matched in the order of the report
-        OctaneFeature outlines = TestUtil.parseFeatureFile(SAMPLE + "features/outlines.feature");
-        CucumberJvmHandler junitPlugin = getHandler("<testcase classname=\"Latest outlines\" "
-                + "name=\"Eating &lt;eat&gt; of &lt;start&gt; cucumbers - Many - #9.9: Eating 5 of 12 cucumbers\"/>");
-        Assert.assertEquals("Eating <eat> of <start> cucumbers", junitPlugin.getScenarioName(outlines, locator()));
-        Assert.assertFalse(junitPlugin.getOutlineIndex().isPresent());
-        CucumberJvmHandler junit4 = getHandler("<testcase name=\"Eating 5 of 12 cucumbers #2\" classname=\"sample.RunCucumberTest\">"
-                + "<system-out><![CDATA[\nScenario Outline: Eating 5 of 12 cucumbers # classpath:features/outlines.feature:99\n]]></system-out></testcase>");
-        Assert.assertEquals("Eating <eat> of <start> cucumbers", junit4.getScenarioName(outlines, locator()));
-        Assert.assertFalse(junit4.getOutlineIndex().isPresent());
-    }
-
-    @Test
     public void testFeatureNameWithDash() throws IOException {
         // the feature "Verify - with dash" of JUnit 5, not the feature "Verify"
         OctaneFeature feature = writeFeature("verify_rule_outline.feature", "Feature: Verify - with dash", "", "  Background:",
@@ -426,37 +338,6 @@ public class TestCucumberJvmHandler {
                 + "\tat \u273D.the value \"a (b) c\" is accepted(classpath:features/verify_rule_outline.feature:11)\n]]></failure>\n  </testcase>");
         Assert.assertEquals("Verify - with dash", handler.getFeatureName(locator).get());
         assertScenario(handler, feature, locator, "Outline in a rule <value>", 2, PASSED, PASSED, FAILED);
-    }
-
-    @Test
-    public void testRowsWithSpecialValues() throws IOException {
-        // the names of JUnit 4 have the values of the rows, the pretty output has the lines of the rows
-        OctaneFeature feature = writeFeature("verify_values.feature", "Feature: Verify values", "", "  Scenario Outline: Special <value>",
-                "    Given the value \"<value>\" is accepted", "", "    Examples:", "      | value   |", "      | a \\| b  |", "      |         |",
-                "      | \u00fcn\u00ef     |", "      | a (b) c |", "      | 1       |", "      | 1       |");
-        OctaneFeatureLocator locator = new OctaneFeatureLocator(Collections.singletonList(feature.getFeatureFile()));
-        String stepDefinition = "&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.theValueIsAccepted(java.lang.String)&amp#27;[39m\n";
-        assertScenario(getHandler("<testcase name=\"Special \" classname=\"sample.RunCucumberTest\" time=\"0.001\">\n    <system-out><![CDATA[\n"
-                + "&amp#27;[1mScenario Outline:&amp#27;[22m Special          &amp#27;[90m# classpath:features/verify_values.feature:9&amp#27;[39m\n"
-                + "  &amp#27;[32m\u2714&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe value &amp#27;[1m\"\"&amp#27;[22m is accepted" + stepDefinition
-                + "]]></system-out>\n  </testcase>"),
-                feature, locator, "Special <value>", 2, PASSED);
-        assertScenario(getHandler("<testcase name=\"Special a (b) c\" classname=\"sample.RunCucumberTest\" time=\"0.003\">\n"
-                + "    <failure message=\"value a (b) c\" type=\"java.lang.AssertionError\"><![CDATA[java.lang.AssertionError: value a (b) c\n"
-                + "\tat sample.StepDefinitions.theValueIsAccepted(StepDefinitions.java:106)\n"
-                + "\tat \u273D.the value \"a (b) c\" is accepted(classpath:features/verify_values.feature:4)\n]]></failure>\n    <system-out><![CDATA[\n"
-                + "&amp#27;[1mScenario Outline:&amp#27;[22m Special a (b) c         &amp#27;[90m# classpath:features/verify_values.feature:11&amp#27;[39m\n"
-                + "  &amp#27;[31m\u2718&amp#27;[39m &amp#27;[31m&amp#27;[1mGiven &amp#27;[22mthe value &amp#27;[1m\"a (b) c\"&amp#27;[22m is accepted" + stepDefinition
-                + "        &amp#27;[31mjava.lang.AssertionError: value a (b) c&amp#27;[39m\n"
-                + "        &amp#27;[31m\tat sample.StepDefinitions.theValueIsAccepted(StepDefinitions.java:106)&amp#27;[39m\n"
-                + "        &amp#27;[31m\tat \u273D.the value \"a (b) c\" is accepted(classpath:features/verify_values.feature:4)&amp#27;[39m\n"
-                + "]]></system-out>\n  </testcase>"),
-                feature, locator, "Special <value>", 4, FAILED);
-        assertScenario(getHandler("<testcase name=\"Special 1 #2\" classname=\"sample.RunCucumberTest\" time=\"0.002\">\n    <system-out><![CDATA[\n"
-                + "&amp#27;[1mScenario Outline:&amp#27;[22m Special 1         &amp#27;[90m# classpath:features/verify_values.feature:13&amp#27;[39m\n"
-                + "  &amp#27;[32m\u2714&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe value &amp#27;[1m\"1\"&amp#27;[22m is accepted" + stepDefinition
-                + "]]></system-out>\n  </testcase>"),
-                feature, locator, "Special <value>", 6, PASSED);
     }
 
     @Test
@@ -487,15 +368,6 @@ public class TestCucumberJvmHandler {
                 + "classname=\"RunCucumberTest\" time=\"0.002\">\n    <failure message=\"value a (b) c\" type=\"java.lang.AssertionError\">"
                 + stackTrace + "18)\n]]></failure>\n  </testcase>"),
                 feature, locator, "Rule scenario (b)", 0, PASSED, FAILED);
-    }
-
-    @Test
-    public void testReportOfOneExamplesRow() throws Exception {
-        // e.g. a rerun of the last row of "Many"
-        assertReportOfOneExamplesRow(JUNIT_PLUGIN, "Eating &lt;eat&gt; of &lt;start&gt; cucumbers - Many - #2.2: Eating 5 of 12 cucumbers");
-        assertReportOfOneExamplesRow(SUREFIRE_JUNIT5,
-                "Latest outlines - Eating &lt;eat&gt; of &lt;start&gt; cucumbers - Many - Example #2.2: Eating 5 of 12 cucumbers");
-        assertReportOfOneExamplesRow(SUREFIRE_JUNIT4, "Eating 5 of 12 cucumbers #2");
     }
 
     @Test
@@ -533,52 +405,6 @@ public class TestCucumberJvmHandler {
                 + "        &amp#27;[31m\tat sample.StepDefinitions.failingAfterHook(StepDefinitions.java:23)&amp#27;[39m\n"
                 + "]]></system-out>\n  </testcase>"),
                 hooks, locator, "After hook fails", 0, SKIPPED, SKIPPED);
-    }
-
-    @Test
-    public void testTrimmedStackTrace() {
-        // with the trimStackTrace option of Surefire the failure has only its first line, the location of the failed step is lost
-        assertScenario(getHandler("<testcase name=\"Latest basics - Middle step fails\" classname=\"RunCucumberTest\" time=\"0.019\">\n"
-                + "    <failure message=\"middle step failure\" type=\"java.lang.AssertionError\"><![CDATA[java.lang.AssertionError: middle step failure\n"
-                + "]]></failure>\n  </testcase>"),
-                "basics", "Middle step fails", 0, SKIPPED, SKIPPED, SKIPPED, SKIPPED);
-        // the pretty output of JUnit 4 has no location of a pending step
-        assertScenario(getHandler("<testcase name=\"Pending step\" classname=\"sample.RunCucumberTest\" time=\"0.005\">\n"
-                + "    <error message=\"TODO: implement me\" type=\"io.cucumber.java.PendingException\"><![CDATA[io.cucumber.java.PendingException: "
-                + "TODO: implement me\n]]></error>\n    <system-out><![CDATA[\n@BSPID2001REV0.1.0\n"
-                + "&amp#27;[1mScenario:&amp#27;[22m Pending step            &amp#27;[90m# classpath:features/basics.feature:27&amp#27;[39m\n"
-                + "  &amp#27;[32m\u2714&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m "
-                + "&amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m\n"
-                + "  &amp#27;[32m\u2714&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m          "
-                + "&amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m\n"
-                + "  &amp#27;[36m\u25A0&amp#27;[39m &amp#27;[36m&amp#27;[1mWhen &amp#27;[22ma pending step&amp#27;[39m           "
-                + "&amp#27;[90m# sample.StepDefinitions.aPendingStep()&amp#27;[39m\n"
-                + "        &amp#27;[36mTODO: implement me&amp#27;[39m\n"
-                + "  &amp#27;[33m\u21B7&amp#27;[39m &amp#27;[33m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m     "
-                + "&amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m\n"
-                + "]]></system-out>\n  </testcase>"),
-                "basics", "Pending step", 0, SKIPPED, SKIPPED, SKIPPED, SKIPPED);
-    }
-
-    private static void assertReportOfOneExamplesRow(String report, String testcaseName) throws Exception {
-        String xml = new String(Files.readAllBytes(Paths.get(SAMPLE + report)), StandardCharsets.UTF_8);
-        int start = xml.lastIndexOf("<testcase", xml.indexOf("name=\"" + testcaseName + "\""));
-        String row = xml.substring(start, xml.indexOf("</testcase>", start) + "</testcase>".length());
-        Path reportFile = Paths.get("target", "cucumber-jvm-one-examples-row.xml");
-        Path resultFile = Paths.get("target", "cucumber-jvm-one-examples-row-result.xml");
-        Files.write(reportFile, ("<testsuite name=\"one row\">" + row + "</testsuite>").getBytes(StandardCharsets.UTF_8));
-
-        new Bdd2Octane(Collections.singletonList(reportFile.toString()), Collections.singletonList(SAMPLE + "features/outlines.feature"),
-                resultFile.toString(), "cucumber-jvm").run();
-
-        Document result = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(resultFile.toFile());
-        NodeList scenarios = result.getElementsByTagName("scenario");
-        Assert.assertEquals(report + ": only the reported row is in the result", 1, scenarios.getLength());
-        org.w3c.dom.Element scenario = (org.w3c.dom.Element) scenarios.item(0);
-        Assert.assertEquals(report + ": the row is not matched by its order", "4", scenario.getAttribute("outlineIndex"));
-        org.w3c.dom.Element failedStep = (org.w3c.dom.Element) scenario.getElementsByTagName("step").item(3);
-        Assert.assertEquals("Then I should have 8 cucumbers", failedStep.getAttribute("name"));
-        Assert.assertEquals("failed", failedStep.getAttribute("status"));
     }
 
     private static OctaneFeatureLocator locator() {

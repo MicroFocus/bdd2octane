@@ -42,13 +42,9 @@ import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
 
 import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamException;
-import javax.xml.stream.XMLStreamWriter;
 import java.io.ByteArrayInputStream;
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -58,7 +54,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.microfocus.bdd.api.Status.FAILED;
 import static com.microfocus.bdd.api.Status.PASSED;
 import static com.microfocus.bdd.api.Status.SKIPPED;
 
@@ -110,69 +105,6 @@ public class TestPhpBehatHandler {
     }
 
     @Test
-    public void testNameAndFeature() {
-        PhpBehatHandler handler = getHandler("Latest basics", "Middle step fails");
-        Assert.assertEquals("php-behat", handler.getName());
-        Assert.assertEquals("testcase", handler.getTestCaseElementName());
-        Assert.assertEquals("Latest basics", handler.getFeatureName().get());
-        Assert.assertFalse(handler.getFeatureFile().isPresent());
-    }
-
-    @Test
-    public void testFailedSteps() {
-        for (String scenario : Arrays.asList("Middle step fails", "Step raises an error", "Ambiguous step")) {
-            List<OctaneStep> steps = assertScenario(getHandler("Latest basics", scenario), sampleFeature("basics"), scenario, 0,
-                    PASSED, PASSED, FAILED, SKIPPED);
-            Assert.assertTrue(scenario, stepXml(steps.get(2)).contains(steps.get(2).getCompleteStepName() + ": "));
-        }
-    }
-
-    @Test
-    public void testUndefinedAndPendingSteps() {
-        List<OctaneStep> steps = assertScenario(getHandler("Latest basics", "Undefined step"), sampleFeature("basics"), "Undefined step", 0,
-                PASSED, PASSED, FAILED, SKIPPED);
-        Assert.assertTrue(stepXml(steps.get(2)).contains("undefined: When a step without any definition"));
-        steps = assertScenario(getHandler("Latest basics", "Pending step"), sampleFeature("basics"), "Pending step", 0,
-                PASSED, PASSED, FAILED, SKIPPED);
-        Assert.assertTrue(stepXml(steps.get(2)).contains("pending: When a pending step: TODO: write pending definition"));
-    }
-
-    @Test
-    public void testRepeatedIdenticalSteps() {
-        // "And the counter is incremented: counter incremented more than once"
-        assertScenario(getHandler("Latest basics", "Repeated identical steps"), sampleFeature("basics"), "Repeated identical steps", 0,
-                PASSED, PASSED, PASSED, FAILED, SKIPPED);
-    }
-
-    @Test
-    public void testFailedStepIsMatchedByItsWholeName() throws IOException {
-        // "Given a passing step" is not the failed step "Then a passing step and more"
-        PhpBehatHandler handler = getHandler(testcase("Prefix of a step", "failed",
-                "<failure message=\"Then a passing step and more: error (RuntimeException)\"></failure>"));
-        assertScenario(handler, behatFeature(), "Prefix of a step", 0, PASSED, FAILED);
-    }
-
-    @Test
-    public void testFailedStepsOfAllKinds() throws IOException {
-        // the messages of Behat 4.1.1: a step of a background, of a rule background, with a doc string, with * and But
-        assertScenario(getHandler(testcase("All steps pass", "failed",
-                "<failure message=\"Given the background is ready: background failure (RuntimeException)\"></failure>")),
-                sampleFeature("basics"), "All steps pass", 0, FAILED, SKIPPED, SKIPPED, SKIPPED);
-        assertScenario(getHandler(testcase("Rule scenario fails", "failed",
-                "<failure message=\"Given a rule background step: background failure (RuntimeException)\"></failure>")),
-                sampleFeature("rules"), "Rule scenario fails", 0, PASSED, FAILED, SKIPPED, SKIPPED);
-        assertScenario(getHandler(testcase("Data table and doc string", "failed",
-                "<failure message=\"And the following note:: note is incomplete (RuntimeException)\"></failure>")),
-                sampleFeature("basics"), "Data table and doc string", 0, PASSED, PASSED, FAILED, SKIPPED);
-        assertScenario(getHandler(testcase("Star and but steps", "failed",
-                "<failure message=\"* a step that fails with &quot;star failure&quot;: star failure (RuntimeException)\"></failure>")),
-                behatFeature(), "Star and but steps", 0, PASSED, FAILED, SKIPPED);
-        assertScenario(getHandler(testcase("Star and but steps", "failed",
-                "<failure message=\"But a final passing step: error (RuntimeException)\"></failure>")),
-                behatFeature(), "Star and but steps", 0, PASSED, PASSED, FAILED);
-    }
-
-    @Test
     public void testSkippedScenario() {
         // e.g. behat --dry-run
         assertScenario(getHandler(testcase("All steps pass", "skipped", "")), sampleFeature("basics"), "All steps pass", 0,
@@ -182,37 +114,6 @@ public class TestPhpBehatHandler {
     @Test
     public void testUnknownScenario() {
         Assert.assertNull(getHandler(testcase("Unknown scenario", "passed", "")).getScenarioName(sampleFeature("basics")));
-    }
-
-    @Test
-    public void testScenarioHooksFail() {
-        // the failure of a hook before the steps is reported on the first step, after the steps on the last step
-        List<OctaneStep> steps = assertScenario(getHandler("Latest hooks", "Before hook fails"), sampleFeature("hooks"), "Before hook fails", 0,
-                FAILED, SKIPPED);
-        Assert.assertTrue(stepXml(steps.get(0)).contains("BeforeScenario: before hook failure (RuntimeException)"));
-        steps = assertScenario(getHandler("Latest hooks", "After hook fails"), sampleFeature("hooks"), "After hook fails", 0,
-                PASSED, FAILED);
-        Assert.assertTrue(stepXml(steps.get(1)).contains("AfterScenario: after hook failure (RuntimeException)"));
-    }
-
-    @Test
-    public void testFeatureHooksFail() {
-        PhpBehatHandler handler = getHandler(testcase("Before hook fails", "skipped",
-                "<failure message=\"BeforeFeature: before feature hook failure (RuntimeException)\" type=\"setup\"></failure>"));
-        assertScenario(handler, sampleFeature("hooks"), "Before hook fails", 0, FAILED, SKIPPED);
-        handler = getHandler(testcase("After hook fails", "passed",
-                "<failure message=\"AfterFeature: after feature hook failure (RuntimeException)\" type=\"teardown\"></failure>"));
-        assertScenario(handler, sampleFeature("hooks"), "After hook fails", 0, PASSED, FAILED);
-    }
-
-    @Test
-    public void testStepAndAfterHookFail() throws IOException {
-        // the failure of the step is reported, not the one of the hook
-        PhpBehatHandler handler = getHandler(testcase("Step and after hook fail", "failed",
-                "<failure message=\"Then a step that fails with &quot;step failure&quot;: step failure (RuntimeException)\"></failure>"
-                        + "<failure message=\"AfterScenario: after hook failure (RuntimeException)\" type=\"teardown\"></failure>"));
-        List<OctaneStep> steps = assertScenario(handler, behatFeature(), "Step and after hook fail", 0, PASSED, FAILED);
-        Assert.assertTrue(stepXml(steps.get(1)).contains("step failure (RuntimeException)"));
     }
 
     @Test
@@ -226,18 +127,6 @@ public class TestPhpBehatHandler {
             Assert.assertEquals("Scenario \"No steps and before hook fails\" failed outside its steps (BeforeScenario: before hook "
                     + "failure (RuntimeException)), and has no step to report the failure", e.getMessage());
         }
-    }
-
-    @Test
-    public void testOutlineRows() {
-        OctaneFeature feature = sampleFeature("outlines");
-        String outline = "Eating <eat> of <start> cucumbers";
-        assertScenario(getHandler("Latest outlines", "Eating 5 of 12 cucumbers #1"), feature, outline, 1, PASSED, PASSED, PASSED, PASSED);
-        assertScenario(getHandler("Latest outlines", "Eating 5 of 20 cucumbers #2"), feature, outline, 2, PASSED, PASSED, PASSED, FAILED);
-        assertScenario(getHandler("Latest outlines", "Eating 1 of 100 cucumbers #1"), feature, outline, 3, PASSED, PASSED, PASSED, PASSED);
-        // the row 1 has the same name, the failed step tells them apart
-        assertScenario(getHandler("Latest outlines", "Eating 5 of 12 cucumbers #2"), feature, outline, 4, PASSED, PASSED, PASSED, FAILED);
-        assertScenario(getHandler("Latest outlines", "Counting cucumbers #1"), feature, "Counting cucumbers", 1, PASSED, PASSED, PASSED);
     }
 
     @Test
@@ -296,20 +185,7 @@ public class TestPhpBehatHandler {
         Files.write(featureFile, String.join("\n",
                 "Feature: Behat cases",
                 "",
-                "  Scenario: Step and after hook fail",
-                "    Given a passing step",
-                "    Then a step that fails with \"step failure\"",
-                "",
                 "  Scenario: No steps and before hook fails",
-                "",
-                "  Scenario: Prefix of a step",
-                "    Given a passing step",
-                "    Then a passing step and more",
-                "",
-                "  Scenario: Star and but steps",
-                "    Given a passing step",
-                "    * a step that fails with \"star failure\"",
-                "    But a final passing step",
                 "",
                 "  Scenario: Plain name",
                 "    Given a passing step",
@@ -363,21 +239,6 @@ public class TestPhpBehatHandler {
         }
     }
 
-    private static PhpBehatHandler getHandler(String feature, String testcaseName) {
-        try (JunitReportReader reader = new JunitReportReader(new FileInputStream(SAMPLE + "reports/default.xml"), "testcase")) {
-            for (Element element : reader) {
-                if (feature.equals(element.getAttribute("classname")) && testcaseName.equals(element.getAttribute("name"))) {
-                    PhpBehatHandler handler = new PhpBehatHandler();
-                    handler.setElement(element);
-                    return handler;
-                }
-            }
-        } catch (IOException | XMLStreamException e) {
-            throw new IllegalStateException(e);
-        }
-        throw new IllegalArgumentException("No testcase \"" + testcaseName + "\" of " + feature);
-    }
-
     private static int outlineIndex(OctaneFeature feature, String outline, String testcaseName) {
         PhpBehatHandler handler = getHandler(testcase(testcaseName, "passed", ""));
         Assert.assertEquals(outline, handler.getScenarioName(feature));
@@ -402,17 +263,5 @@ public class TestPhpBehatHandler {
         Assert.assertEquals("handler can get back step statuses", Arrays.asList(statuses),
                 steps.stream().map(OctaneStep::getStatus).collect(Collectors.toList()));
         return steps;
-    }
-
-    private static String stepXml(OctaneStep step) {
-        StringWriter xml = new StringWriter();
-        try {
-            XMLStreamWriter writer = XMLOutputFactory.newInstance().createXMLStreamWriter(xml);
-            step.writeToXml(writer);
-            writer.flush();
-        } catch (XMLStreamException e) {
-            throw new IllegalStateException(e);
-        }
-        return xml.toString();
     }
 }

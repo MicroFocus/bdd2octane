@@ -115,6 +115,10 @@ public class Bdd2OctaneHandlerITCase extends Bdd2OctaneITCase {
                 {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/8.1.0/reports/cucumber.xml", "src/test/resources/cucumber-jvm/8.1.0/features/*.feature", "separateResults/cucumber-jvm-8.1.0-final.xml", "**/separateResults/standard-cucumber-jvm-8.1.0-final.xml"},
                 {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/8.1.0/reports/surefire-junit5/*.xml", "src/test/resources/cucumber-jvm/8.1.0/features/*.feature", "separateResults/cucumber-jvm-8.1.0-surefire-junit5-final.xml", "**/separateResults/standard-cucumber-jvm-8.1.0-surefire-junit5-final.xml"},
                 {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/8.1.0/reports/surefire-junit4/*.xml", "src/test/resources/cucumber-jvm/8.1.0/features/*.feature", "separateResults/cucumber-jvm-8.1.0-surefire-junit4-final.xml", "**/separateResults/standard-cucumber-jvm-8.1.0-surefire-junit4-final.xml"},
+                //python-radish 0.18.4 report
+                {Framework.PYTHON_RADISH, "src/test/resources/python-radish/0.18.4/reports/radish.xml", "src/test/resources/python-radish/0.18.4/features/*.feature", "separateResults/python-radish-0.18.4-final.xml", "**/separateResults/standard-python-radish-0.18.4-final.xml"},
+                //python-radish 0.18.4 report of scenarios that failed in hooks, which abort the run
+                {Framework.PYTHON_RADISH, "src/test/resources/python-radish/0.18.4/hooks/hooks.xml", "src/test/resources/python-radish/0.18.4/hooks/hooks.feature", "separateResults/python-radish-0.18.4-hooks-final.xml", "**/separateResults/standard-python-radish-0.18.4-hooks-final.xml"},
         });
 
     }

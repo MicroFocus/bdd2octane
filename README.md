@@ -12,7 +12,7 @@ The following frameworks are currently supported out-of-the-box:
 - php-behat
   > tested version: 4.1.1, with the junit formatter (since bdd2octane 1.1.14)
 - python-radish
-  > verified versions: 0.13.2, 0.13.4 
+  > tested version: 0.18.4, with the JUnit XML report (`--junit-xml`) (since bdd2octane 1.1.14)
 - python-behave
   > tested version: 1.3.3, with the JUnit reporter (since bdd2octane 1.1.14)
 - cucumber-jvm
@@ -107,6 +107,22 @@ SpecFlow test result injection is supported via the use of a template file for r
   and the failure of a hook after the steps on the last step. If the scenario has no steps, the conversion fails with
   an error.
 * The report does not record the failure of a BeforeStep or AfterStep hook.
+
+### Notes on Python-radish handler
+
+* The handler reads the JUnit XML report of radish, for example `radish features --junit-xml=reports/radish.xml`. The
+  report is written with `lxml`, which radish needs for this option.
+* The report has no step results or durations. The failed step is the last of the steps listed in the failure, the steps
+  before it are reported as passed and the steps after it as skipped, with a duration of 0.
+* A pending step and a skipped scenario are reported as skipped without the failed step, so all the steps of the
+  scenario are reported as skipped.
+* If the failed step of a failed scenario is not a step of that scenario in the feature file, for example because the
+  feature file changed after the run, all its steps are reported as skipped and a warning is printed. A failed scenario
+  is never reported as passed.
+* A failing hook stops the radish run, and the report has the scenarios as skipped, without the failure. They are
+  reported as skipped, never as passed.
+* The rows of a scenario outline are matched in the order of the report. A scenario outline with more than one Examples
+  table makes radish 0.18.4 fail, so it is not supported.
 
 ### Notes on Cucumber-jvm handler
 * If **useFileNameCompatibleName** is enabled, the space character in a feature name is replaced with underscore(_) in JUnit report,

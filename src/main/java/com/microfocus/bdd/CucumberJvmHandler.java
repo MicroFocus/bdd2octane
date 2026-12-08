@@ -85,7 +85,6 @@ import java.util.stream.Collectors;
     @Override
     public void setElement(Element element) {
         this.element = element;
-        readFailure();
         element.getChild("system-out").ifPresent(systemOut -> {
             String text = systemOut.getText();
             List<String> lines = Arrays.stream(text.split("\n")).map(String::trim).filter(line -> !line.isEmpty())
@@ -96,7 +95,7 @@ import java.util.stream.Collectors;
             Matcher location = SCENARIO_LOCATION.matcher(text);
             if (location.find()) {
                 scenarioLine = Long.parseLong(location.group(2));
-                if (featureFile == null && CLASS_NAME.matcher(element.getAttribute("classname")).matches()) {
+                if (CLASS_NAME.matcher(element.getAttribute("classname")).matches()) {
                     featureFile = location.group(1);
                 }
             }
@@ -108,13 +107,6 @@ import java.util.stream.Collectors;
             String message = failure.get().getAttribute("message");
             failureMessage = text.isEmpty() && message != null ? message : text;
         }
-    }
-
-    private static String status(String stepResult) {
-        return stepResult.substring(stepResult.lastIndexOf('.') + 1);
-    }
-
-    private void readFailure() {
         if (!element.getChildren().isEmpty()) {
             Element child = element.getChildren().get(0);
             String childName = child.getName();
@@ -130,10 +122,6 @@ import java.util.stream.Collectors;
                 Matcher undefinedStep = UNDEFINED_STEP.matcher(errorMessage);
                 if (undefinedStep.find()) {
                     failedStep = undefinedStep.group(1);
-                } else {
-                    int firstIndex = errorMessage.indexOf('\"');
-                    int lastIndex = errorMessage.lastIndexOf('\"');
-                    failedStep = errorMessage.substring(firstIndex + 1, lastIndex);
                 }
                 return;
             }
@@ -206,6 +194,10 @@ java.lang.AssertionError
                     .map(Element::getText).collect(Collectors.joining("\n"));
 
         }
+    }
+
+    private static String status(String stepResult) {
+        return stepResult.substring(stepResult.lastIndexOf('.') + 1);
     }
 
     private String findLastNonEmptyLine(String message) {

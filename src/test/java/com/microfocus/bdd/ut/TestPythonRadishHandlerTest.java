@@ -39,9 +39,18 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import javax.xml.stream.XMLStreamException;
+import java.io.ByteArrayInputStream;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Iterator;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static com.microfocus.bdd.api.Status.PASSED;
+import static com.microfocus.bdd.api.Status.SKIPPED;
 
 public class TestPythonRadishHandlerTest {
 
@@ -109,5 +118,58 @@ public class TestPythonRadishHandlerTest {
         pythonRadishHandler.setElement(element);
         Assert.assertEquals("test case has correct scenario name", "feeding a cow <name> yum yum yum", pythonRadishHandler.getScenarioName(octaneFeature));
 
+    }
+
+    // reports of radish-bdd 0.18.4 (--junit-xml): features of the sample in the 0.18.4 folder, reports of the failures written by hand
+    private static final String SAMPLE = "src/test/resources/python-radish/0.18.4/";
+
+    @Test
+    public void testFailureWithoutMessage() {
+        // radish always writes the failed step as the message, without it the failed step is unknown: skipped, never passed
+        PythonRadishHandler handler = getHandler("<testcase classname=\"Latest basics\" name=\"Middle step fails\" time=\"0.000\">"
+                + "<failure type=\"AssertionError\"><![CDATA[Given the background is ready\nGiven a passing step\n\nTraceback (most recent call last):\n"
+                + "AssertionError\n]]></failure></testcase>");
+        assertScenario(handler, sampleFeature("features/basics.feature"), "Middle step fails", SKIPPED, SKIPPED, SKIPPED, SKIPPED);
+    }
+
+    @Test
+    public void testFailedStepRepeatedMoreOftenThanInFeature() {
+        // e.g. the executed steps include steps that are not in the feature file, such as the steps of a precondition
+        PythonRadishHandler handler = getHandler("<testcase classname=\"Latest basics\" name=\"Middle step fails\" time=\"0.000\">"
+                + "<failure type=\"AssertionError\" message=\"Given a passing step\"><![CDATA[Given a passing step\nGiven the background is ready\n"
+                + "Given a passing step\nGiven a passing step\n\nTraceback (most recent call last):\nAssertionError\n]]></failure></testcase>");
+        assertScenario(handler, sampleFeature("features/basics.feature"), "Middle step fails", SKIPPED, SKIPPED, SKIPPED, SKIPPED);
+    }
+
+    private static OctaneFeature sampleFeature(String file) {
+        return TestUtil.parseFeatureFile(SAMPLE + file);
+    }
+
+    private static PythonRadishHandler getHandler(String testcaseXml) {
+        try (JunitReportReader reader = new JunitReportReader(
+                new ByteArrayInputStream(("<testsuite>" + testcaseXml + "</testsuite>").getBytes(StandardCharsets.UTF_8)), "testcase")) {
+            PythonRadishHandler handler = new PythonRadishHandler();
+            handler.setElement(reader.iterator().next());
+            return handler;
+        } catch (IOException | XMLStreamException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    // fills the steps as Bdd2Octane does: the steps after the first step that did not pass are skipped
+    private static void assertScenario(PythonRadishHandler handler, OctaneFeature feature, String scenarioName, Status... statuses) {
+        Assert.assertEquals("handler can get back scenario name", scenarioName, handler.getScenarioName(feature));
+        List<OctaneStep> steps = feature.getScenarios(scenarioName).get(0).getSteps();
+        boolean stopped = false;
+        for (OctaneStep step : steps) {
+            if (stopped) {
+                step.setStatus(SKIPPED);
+            } else {
+                handler.fillStep(step);
+                stopped = step.getStatus() != PASSED;
+            }
+        }
+        Assert.assertEquals("handler can get back step statuses", Arrays.asList(statuses),
+                steps.stream().map(OctaneStep::getStatus).collect(Collectors.toList()));
     }
 }

@@ -78,7 +78,7 @@ public class CucumberJsHandler implements BddFrameworkHandler {
                 .map(f -> f.getText().isEmpty() && f.getAttribute("message") != null ? f.getAttribute("message") : f.getText())
                 .orElse(null);
         // e.g. a hook failed: the testcase failed, but none of its steps
-        failedOutsideSteps = (element.getChild("failure").isPresent() || element.getChild("error").isPresent())
+        failedOutsideSteps = element.getChild("failure").isPresent()
                 && stepResults.stream().noneMatch(line -> toStatus(line) == Status.FAILED);
         nextStepResult = 0;
         outlineIndex = 0;
