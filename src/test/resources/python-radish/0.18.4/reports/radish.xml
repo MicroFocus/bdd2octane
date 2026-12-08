@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites time="0.005">
+  <testsuite name="Latest basics" failures="3" errors="0" skipped="2" tests="8" time="0.003">
+    <testcase classname="Latest basics" name="All steps pass" time="0.000"/>
+    <testcase classname="Latest basics" name="Middle step fails" time="0.001">
+      <failure type="AssertionError" message="When a step that fails with &quot;middle step failure&quot;"><![CDATA[Given the background is ready
+Given a passing step
+When a step that fails with "middle step failure"
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/radish/stepmodel.py", line 114, in run
+    self.definition_func(self, **kwargs)
+  File "/work/radish/steps.py", line 18, in failing_step
+    raise AssertionError(message)
+AssertionError: middle step failure
+]]></failure>
+    </testcase>
+    <testcase classname="Latest basics" name="Step raises an error" time="0.000">
+      <failure type="TypeError" message="When a step that raises an error"><![CDATA[Given the background is ready
+Given a passing step
+When a step that raises an error
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/radish/stepmodel.py", line 116, in run
+    self.definition_func(self, *args)
+  File "/work/radish/steps.py", line 23, in error_step
+    raise TypeError('unexpected error')
+TypeError: unexpected error
+]]></failure>
+    </testcase>
+    <testcase classname="Latest basics" name="Pending step" time="0.000">
+      <skipped/>
+    </testcase>
+    <testcase classname="Latest basics" name="Skipped scenario" time="0.000">
+      <skipped/>
+    </testcase>
+    <testcase classname="Latest basics" name="Repeated identical steps" time="0.000">
+      <failure type="RuntimeError" message="And the counter is incremented"><![CDATA[Given the background is ready
+Given a passing step
+And the counter is incremented
+And the counter is incremented
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/radish/stepmodel.py", line 116, in run
+    self.definition_func(self, *args)
+  File "/work/radish/steps.py", line 40, in increment_counter
+    raise RuntimeError('counter incremented more than once')
+RuntimeError: counter incremented more than once
+]]></failure>
+    </testcase>
+    <testcase classname="Latest basics" name="Data table and doc string" time="0.001"/>
+    <testcase classname="Latest basics" name="Shared scenario name" time="0.000"/>
+  </testsuite>
+  <testsuite name="Latest outlines" failures="3" errors="0" skipped="0" tests="5" time="0.002">
+    <testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers - row 0" time="0.000"/>
+    <testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers - row 1" time="0.000">
+      <failure type="AssertionError" message="Then I should have 14 cucumbers"><![CDATA[Given the background is ready
+Given there are 20 cucumbers
+When I eat 5 cucumbers
+Then I should have 14 cucumbers
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/radish/stepmodel.py", line 114, in run
+    self.definition_func(self, **kwargs)
+  File "/work/radish/steps.py", line 56, in cucumber_count
+    assert step.context.cucumbers == count, '%d != %d' % (step.context.cucumbers, count)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 15 != 14
+]]></failure>
+    </testcase>
+    <testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers - row 2" time="0.000"/>
+    <testcase classname="Latest outlines" name="Eating &lt;eat&gt; of &lt;start&gt; cucumbers - row 3" time="0.000">
+      <failure type="AssertionError" message="Then I should have 8 cucumbers"><![CDATA[Given the background is ready
+Given there are 12 cucumbers
+When I eat 5 cucumbers
+Then I should have 8 cucumbers
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/radish/stepmodel.py", line 114, in run
+    self.definition_func(self, **kwargs)
+  File "/work/radish/steps.py", line 56, in cucumber_count
+    assert step.context.cucumbers == count, '%d != %d' % (step.context.cucumbers, count)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 7 != 8
+]]></failure>
+    </testcase>
+    <testcase classname="Latest outlines" name="Shared scenario name" time="0.000">
+      <failure type="AssertionError" message="Then a step that fails with &quot;same name in another feature&quot;"><![CDATA[Given the background is ready
+Given a passing step
+Then a step that fails with "same name in another feature"
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/radish/stepmodel.py", line 114, in run
+    self.definition_func(self, **kwargs)
+  File "/work/radish/steps.py", line 18, in failing_step
+    raise AssertionError(message)
+AssertionError: same name in another feature
+]]></failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -95,6 +95,10 @@ public class OctaneFeature {
         }
     }
 
+    public Optional<OctaneScenario> findScenario(String scenarioName, int outlineIndex) {
+        return getScenarios(scenarioName).stream().filter(sce -> sce.getOutlineIndex() == outlineIndex).findFirst();
+    }
+
     private int nextOutlineIndex(String scenarioName) {
         return ++scenarios.get(scenarioName).outlineIndex;
     }

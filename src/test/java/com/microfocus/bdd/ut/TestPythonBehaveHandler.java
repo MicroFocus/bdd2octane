@@ -32,12 +32,37 @@
 package com.microfocus.bdd.ut;
 
 import com.microfocus.bdd.api.*;
+import com.microfocus.bdd.Bdd2Octane;
+import com.microfocus.bdd.JunitReportReader;
 import com.microfocus.bdd.PythonBehaveHandler;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.Assert;
+import org.w3c.dom.Document;
+import org.w3c.dom.NodeList;
+
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamException;
+import javax.xml.stream.XMLStreamWriter;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static com.microfocus.bdd.api.Status.FAILED;
+import static com.microfocus.bdd.api.Status.PASSED;
+import static com.microfocus.bdd.api.Status.SKIPPED;
 
 public class TestPythonBehaveHandler {
+    private static final String SAMPLE = "src/test/resources/python-behave/1.3.3/";
     private OctaneFeature octaneFeature;
 
     @Before
@@ -91,9 +116,9 @@ public class TestPythonBehaveHandler {
                 handler.getScenarioName(octaneFeature));
         Assert.assertEquals("handler can get back file path", "features/dealer.feature",
                 handler.getFeatureFile().get());
-        OctaneStep passStep = new OctaneStep("Then", "some testable outcome is achieved", null, null, null);
-        handler.fillStep(passStep);
-        Assert.assertTrue("Handle recognize passed status", passStep.getStatus()==Status.PASSED);
+        OctaneStep skippedStep = new OctaneStep("Then", "some testable outcome is achieved", null, null, null);
+        handler.fillStep(skippedStep);
+        Assert.assertTrue("Handle recognize skipped status", skippedStep.getStatus()==Status.SKIPPED);
         
         OctaneStep failedStep = new OctaneStep( "Given", "the following people exist:", null, null, null);
         handler.fillStep(failedStep);
@@ -125,6 +150,151 @@ public class TestPythonBehaveHandler {
                 "Some terse yet descriptive text of what is desired like bla bla", handler.getFeatureName().get());
         String scenarioName = handler.getScenarioName(octaneFeature);
         Assert.assertEquals("handler can get back scenario name", "feeding a cow <name> yum yum yum", scenarioName);
+    }
+
+    @Test
+    public void testScenarioHookFailsWithoutScenarioText() {
+        // -D behave.reporter.junit.show_scenarios=false: the report has no step result, the failure is reported on the first step
+        PythonBehaveHandler handler = getHandler("<testcase classname=\"hooks.Latest hooks\" name=\"After hook fails\" status=\"hook_error\">"
+                + "<error type=\"RuntimeError\" message=\"HOOK-ERROR in after_scenario: RuntimeError: after hook failure\">"
+                + "<![CDATA[Traceback:\n  File \"features/environment.py\", line 8, in after_scenario]]></error><system-out><![CDATA[\n"
+                + "Captured stdout:\nHOOK-ERROR in after_scenario: RuntimeError: after hook failure\n]]></system-out></testcase>");
+        List<OctaneStep> steps = assertScenario(handler, sampleFeature("hooks"), "After hook fails", 0, FAILED, SKIPPED);
+        Assert.assertTrue(stepXml(steps.get(0)).contains("HOOK-ERROR in after_scenario: RuntimeError: after hook failure"));
+    }
+
+    @Test
+    public void testScenarioHookFailsWithoutSteps() throws IOException {
+        PythonBehaveHandler handler = getHandler(testcase("No steps", "error", null));
+        try {
+            handler.getScenarioName(behaveFeature());
+            Assert.fail("the failure cannot be reported without steps");
+        } catch (IllegalStateException e) {
+            Assert.assertEquals("Scenario \"No steps\" failed outside its steps (HOOK-ERROR in before_scenario: RuntimeError: "
+                    + "before hook failure), and has no step to report the failure", e.getMessage());
+        }
+    }
+
+    @Test
+    public void testOutlineRowsInRule() throws IOException {
+        OctaneFeature feature = behaveFeature();
+        String outline = "Outline in a rule <value>";
+        Assert.assertEquals(3, outlineIndex(feature, outline, "Outline in a rule 3 -- @2.2 B"));
+        // a row that is not in the Examples, or a name without the row: the rows are merged in the order of the report
+        Assert.assertEquals(0, outlineIndex(feature, outline, "Outline in a rule 3 -- @3.1 C"));
+        Assert.assertEquals(0, outlineIndex(feature, outline, "Outline in a rule 3"));
+    }
+
+    @Test
+    public void testReportOfOneExamplesRow() throws Exception {
+        // e.g. "behave --no-skipped features/outlines.feature:19" reports the last row of "Many" only
+        String report = new String(Files.readAllBytes(Paths.get(SAMPLE + "reports/TESTS-outlines.xml")), StandardCharsets.UTF_8);
+        int start = report.indexOf("<testcase classname=\"outlines.Latest outlines\" name=\"Eating 5 of 12 cucumbers -- @2.2 Many\"");
+        String row = report.substring(start, report.indexOf("</testcase>", start) + "</testcase>".length());
+        Path reportFile = Paths.get("target", "python-behave-one-examples-row.xml");
+        Path resultFile = Paths.get("target", "python-behave-one-examples-row-result.xml");
+        Files.write(reportFile, ("<testsuite name=\"outlines.Latest outlines\">" + row + "</testsuite>").getBytes(StandardCharsets.UTF_8));
+
+        new Bdd2Octane(Collections.singletonList(reportFile.toString()),
+                Collections.singletonList(SAMPLE + "features/outlines.feature"), resultFile.toString(), "python-behave").run();
+
+        Document result = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(resultFile.toFile());
+        NodeList scenarios = result.getElementsByTagName("scenario");
+        Assert.assertEquals("only the reported row is in the result", 1, scenarios.getLength());
+        org.w3c.dom.Element scenario = (org.w3c.dom.Element) scenarios.item(0);
+        Assert.assertEquals("the row is matched by its number, not by its order", "4", scenario.getAttribute("outlineIndex"));
+        NodeList steps = scenario.getElementsByTagName("step");
+        Assert.assertEquals("Then I should have 8 cucumbers", ((org.w3c.dom.Element) steps.item(3)).getAttribute("name"));
+        Assert.assertEquals("failed", ((org.w3c.dom.Element) steps.item(3)).getAttribute("status"));
+    }
+
+    private static OctaneFeature sampleFeature(String name) {
+        return TestUtil.parseFeatureFile(SAMPLE + "features/" + name + ".feature");
+    }
+
+    private static OctaneFeature behaveFeature() throws IOException {
+        Path featureFile = Paths.get("target", "python-behave-cases.feature");
+        Files.write(featureFile, String.join("\n",
+                "Feature: Behave cases",
+                "",
+                "  Scenario: No steps",
+                "",
+                "  Rule: A rule",
+                "",
+                "    Scenario Outline: Outline in a rule <value>",
+                "      Given a passing step",
+                "",
+                "      Examples: A",
+                "        | value |",
+                "        | 1     |",
+                "",
+                "      Examples: B",
+                "        | value |",
+                "        | 2     |",
+                "        | 3     |",
+                "").getBytes(StandardCharsets.UTF_8));
+        return TestUtil.parseFeatureFile(featureFile.toString());
+    }
+
+    // a testcase with the step lines of system-out, which failed if failureText is not null
+    private static String testcase(String name, String failure, String failureText, String... steps) {
+        String failureElement = failure == null ? "" : failureText == null
+                ? "<error type=\"RuntimeError\" message=\"HOOK-ERROR in before_scenario: RuntimeError: before hook failure\">"
+                + "<![CDATA[Traceback:\n  File \"features/environment.py\", line 3, in before_scenario]]></error>"
+                : "<" + failure + " type=\"RuntimeError\" message=\"failure\"><![CDATA[\n" + failureText + "]]></" + failure + ">";
+        return "<testcase classname=\"a.Behave cases\" name=\"" + name + "\" status=\"" + (failure == null ? "passed" : failure)
+                + "\" time=\"0\">" + failureElement + "<system-out><![CDATA[\n@scenario.begin\n  Scenario: " + name + "\n    "
+                + String.join("\n    ", steps) + (Arrays.asList(steps).contains("@scenario.end") ? "" : "\n\n@scenario.end")
+                + "\n]]></system-out></testcase>";
+    }
+
+    private static PythonBehaveHandler getHandler(String testcaseXml) {
+        try (JunitReportReader reader = new JunitReportReader(
+                new ByteArrayInputStream(("<testsuite>" + testcaseXml + "</testsuite>").getBytes(StandardCharsets.UTF_8)), "testcase")) {
+            PythonBehaveHandler handler = new PythonBehaveHandler();
+            handler.setElement(reader.iterator().next());
+            return handler;
+        } catch (IOException | XMLStreamException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static int outlineIndex(OctaneFeature feature, String outline, String testcaseName) {
+        PythonBehaveHandler handler = getHandler(testcase(testcaseName, null, null, "Given a passing step ... passed in 0.000s"));
+        Assert.assertEquals(outline, handler.getScenarioName(feature));
+        return handler.getOutlineIndex().orElse(0);
+    }
+
+    // fills the steps as Bdd2Octane does: the steps after the first step that did not pass are skipped
+    private static List<OctaneStep> assertScenario(PythonBehaveHandler handler, OctaneFeature feature, String scenarioName,
+                                                   int outlineIndex, Status... statuses) {
+        Assert.assertEquals("handler can get back scenario name", scenarioName, handler.getScenarioName(feature));
+        Assert.assertEquals("handler can get back outline index", outlineIndex, handler.getOutlineIndex().orElse(0));
+        List<OctaneStep> steps = feature.getScenarios(scenarioName).get(Math.max(outlineIndex - 1, 0)).getSteps();
+        boolean stopped = false;
+        for (OctaneStep step : steps) {
+            if (stopped) {
+                step.setStatus(SKIPPED);
+            } else {
+                handler.fillStep(step);
+                stopped = step.getStatus() != PASSED;
+            }
+        }
+        Assert.assertEquals("handler can get back step statuses", Arrays.asList(statuses),
+                steps.stream().map(OctaneStep::getStatus).collect(Collectors.toList()));
+        return steps;
+    }
+
+    private static String stepXml(OctaneStep step) {
+        StringWriter xml = new StringWriter();
+        try {
+            XMLStreamWriter writer = XMLOutputFactory.newInstance().createXMLStreamWriter(xml);
+            step.writeToXml(writer);
+            writer.flush();
+        } catch (XMLStreamException e) {
+            throw new IllegalStateException(e);
+        }
+        return xml.toString();
     }
 
     // @Test

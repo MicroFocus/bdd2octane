@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="sample.RunCucumberTest" time="0.477" tests="18" errors="5" skipped="1" failures="5" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/work/target/test-classes:/work/target/classes:/root/.m2/repository/io/cucumber/cucumber-java/8.1.0/cucumber-java-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-core/8.1.0/cucumber-core-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin/8.1.0/cucumber-gherkin-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin-messages/8.1.0/cucumber-gherkin-messages-8.1.0.jar:/root/.m2/repository/io/cucumber/gherkin/43.0.0/gherkin-43.0.0.jar:/root/.m2/repository/io/cucumber/messages/35.0.0/messages-35.0.0.jar:/root/.m2/repository/io/cucumber/messages-ndjson/0.6.0/messages-ndjson-0.6.0.jar:/root/.m2/repository/io/cucumber/pretty-formatter/4.3.0/pretty-formatter-4.3.0.jar:/root/.m2/repository/io/cucumber/query/16.4.0/query-16.4.0.jar:/root/.m2/repository/io/cucumber/teamcity-formatter/0.5.0/teamcity-formatter-0.5.0.jar:/root/.m2/repository/io/cucumber/testng-xml-formatter/0.11.0/testng-xml-formatter-0.11.0.jar:/root/.m2/repository/io/cucumber/usage-formatter/0.4.0/usage-formatter-0.4.0.jar:/root/.m2/repository/io/cucumber/tag-expressions/11.2.0/tag-expressions-11.2.0.jar:/root/.m2/repository/io/cucumber/cucumber-expressions/20.2.0/cucumber-expressions-20.2.0.jar:/root/.m2/repository/io/cucumber/cucumber-json-formatter/0.5.0/cucumber-json-formatter-0.5.0.jar:/root/.m2/repository/io/cucumber/datatable/8.1.0/datatable-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-plugin/8.1.0/cucumber-plugin-8.1.0.jar:/root/.m2/repository/io/cucumber/docstring/8.1.0/docstring-8.1.0.jar:/root/.m2/repository/io/cucumber/html-formatter/24.4.0/html-formatter-24.4.0.jar:/root/.m2/repository/io/cucumber/junit-xml-formatter/0.17.0/junit-xml-formatter-0.17.0.jar:/root/.m2/repository/io/cucumber/ci-environment/15.1.0/ci-environment-15.1.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/io/cucumber/cucumber-junit/8.1.0/cucumber-junit-8.1.0.jar:/root/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/root/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/lib"/>
+    <property name="sun.java.command" value="/work/target/surefire/surefirebooter-20261201132811430_3.jar /work/target/surefire 2026-12-01T13-28-10_957-jvmRun1 surefire-20261201132811430_1tmp surefire_0-20261201132811430_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/work/target/test-classes:/work/target/classes:/root/.m2/repository/io/cucumber/cucumber-java/8.1.0/cucumber-java-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-core/8.1.0/cucumber-core-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin/8.1.0/cucumber-gherkin-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin-messages/8.1.0/cucumber-gherkin-messages-8.1.0.jar:/root/.m2/repository/io/cucumber/gherkin/43.0.0/gherkin-43.0.0.jar:/root/.m2/repository/io/cucumber/messages/35.0.0/messages-35.0.0.jar:/root/.m2/repository/io/cucumber/messages-ndjson/0.6.0/messages-ndjson-0.6.0.jar:/root/.m2/repository/io/cucumber/pretty-formatter/4.3.0/pretty-formatter-4.3.0.jar:/root/.m2/repository/io/cucumber/query/16.4.0/query-16.4.0.jar:/root/.m2/repository/io/cucumber/teamcity-formatter/0.5.0/teamcity-formatter-0.5.0.jar:/root/.m2/repository/io/cucumber/testng-xml-formatter/0.11.0/testng-xml-formatter-0.11.0.jar:/root/.m2/repository/io/cucumber/usage-formatter/0.4.0/usage-formatter-0.4.0.jar:/root/.m2/repository/io/cucumber/tag-expressions/11.2.0/tag-expressions-11.2.0.jar:/root/.m2/repository/io/cucumber/cucumber-expressions/20.2.0/cucumber-expressions-20.2.0.jar:/root/.m2/repository/io/cucumber/cucumber-json-formatter/0.5.0/cucumber-json-formatter-0.5.0.jar:/root/.m2/repository/io/cucumber/datatable/8.1.0/datatable-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-plugin/8.1.0/cucumber-plugin-8.1.0.jar:/root/.m2/repository/io/cucumber/docstring/8.1.0/docstring-8.1.0.jar:/root/.m2/repository/io/cucumber/html-formatter/24.4.0/html-formatter-24.4.0.jar:/root/.m2/repository/io/cucumber/junit-xml-formatter/0.17.0/junit-xml-formatter-0.17.0.jar:/root/.m2/repository/io/cucumber/ci-environment/15.1.0/ci-environment-15.1.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/io/cucumber/cucumber-junit/8.1.0/cucumber-junit-8.1.0.jar:/root/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:/root/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-08-18"/>
+    <property name="java.home" value="/opt/java/openjdk"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/work"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="surefire.real.class.path" value="/work/target/surefire/surefirebooter-20261201132811430_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.20.1+1"/>
+    <property name="user.name" value="root"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.6.87.2-microsoft-standard-WSL2"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-17.0.20.1+1"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="17.0.20.1"/>
+    <property name="user.dir" value="/work"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.20.1+1"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+    <property name="maven.test.failure.ignore" value="true"/>
+  </properties>
+  <testcase name="All steps pass" classname="sample.RunCucumberTest" time="0.16">
+    <system-out><![CDATA[
+@BSPID2001REV0.1.0
+&amp#27;[1mScenario:&amp#27;[22m All steps pass          &amp#27;[90m# classpath:features/basics.feature:7&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m          &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22manother passing step&amp#27;[39m     &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m     &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Middle step fails" classname="sample.RunCucumberTest" time="0.022">
+    <failure message="middle step failure" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: middle step failure
+	at sample.StepDefinitions.aStepThatFailsWith(StepDefinitions.java:40)
+	at ✽.a step that fails with "middle step failure"(classpath:features/basics.feature:14)
+]]></failure>
+    <system-out><![CDATA[
+@BSPID2001REV0.1.0
+&amp#27;[1mScenario:&amp#27;[22m Middle step fails                           &amp#27;[90m# classpath:features/basics.feature:12&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m                     &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m                              &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[31m✘&amp#27;[39m &amp#27;[31m&amp#27;[1mWhen &amp#27;[22ma step that fails with &amp#27;[1m"middle step failure"&amp#27;[22m&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.aStepThatFailsWith(java.lang.String)&amp#27;[39m
+        &amp#27;[31mjava.lang.AssertionError: middle step failure&amp#27;[39m
+        &amp#27;[31m	at sample.StepDefinitions.aStepThatFailsWith(StepDefinitions.java:40)&amp#27;[39m
+        &amp#27;[31m	at ✽.a step that fails with "middle step failure"(classpath:features/basics.feature:14)&amp#27;[39m
+  &amp#27;[33m↷&amp#27;[39m &amp#27;[33m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m                         &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Step raises an error" classname="sample.RunCucumberTest" time="0.005">
+    <error message="unexpected error" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: unexpected error
+	at sample.StepDefinitions.aStepThatRaisesAnError(StepDefinitions.java:45)
+	at ✽.a step that raises an error(classpath:features/basics.feature:19)
+]]></error>
+    <system-out><![CDATA[
+@BSPID2001REV0.1.0
+&amp#27;[1mScenario:&amp#27;[22m Step raises an error       &amp#27;[90m# classpath:features/basics.feature:17&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m    &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m             &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[31m✘&amp#27;[39m &amp#27;[31m&amp#27;[1mWhen &amp#27;[22ma step that raises an error&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.aStepThatRaisesAnError()&amp#27;[39m
+        &amp#27;[31mjava.lang.IllegalStateException: unexpected error&amp#27;[39m
+        &amp#27;[31m	at sample.StepDefinitions.aStepThatRaisesAnError(StepDefinitions.java:45)&amp#27;[39m
+        &amp#27;[31m	at ✽.a step that raises an error(classpath:features/basics.feature:19)&amp#27;[39m
+  &amp#27;[33m↷&amp#27;[39m &amp#27;[33m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m        &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Undefined step" classname="sample.RunCucumberTest" time="0.03">
+    <error message="The step &apos;a step without any definition&apos; is undefined.&#10;You can implement this step using the snippet(s) below:&#10;&#10;@When(&quot;a step without any definition&quot;)&#10;public void a_step_without_any_definition() {&#10;    // Write code here that turns the phrase above into concrete actions&#10;    throw new io.cucumber.java.PendingException();&#10;}&#10;" type="io.cucumber.junit.UndefinedStepException"><![CDATA[io.cucumber.junit.UndefinedStepException: 
+The step 'a step without any definition' is undefined.
+You can implement this step using the snippet(s) below:
+
+@When("a step without any definition")
+public void a_step_without_any_definition() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+]]></error>
+    <system-out><![CDATA[
+@BSPID2001REV0.1.0
+&amp#27;[1mScenario:&amp#27;[22m Undefined step               &amp#27;[90m# classpath:features/basics.feature:22&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m      &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m               &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[34m■&amp#27;[39m &amp#27;[34m&amp#27;[1mWhen &amp#27;[22ma step without any definition&amp#27;[39m
+  &amp#27;[33m↷&amp#27;[39m &amp#27;[33m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m          &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Pending step" classname="sample.RunCucumberTest" time="0.006">
+    <error message="TODO: implement me" type="io.cucumber.java.PendingException"><![CDATA[io.cucumber.java.PendingException: TODO: implement me
+	at sample.StepDefinitions.aPendingStep(StepDefinitions.java:58)
+	at ✽.a pending step(classpath:features/basics.feature:29)
+]]></error>
+    <system-out><![CDATA[
+@BSPID2001REV0.1.0
+&amp#27;[1mScenario:&amp#27;[22m Pending step            &amp#27;[90m# classpath:features/basics.feature:27&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m          &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[36m■&amp#27;[39m &amp#27;[36m&amp#27;[1mWhen &amp#27;[22ma pending step&amp#27;[39m           &amp#27;[90m# sample.StepDefinitions.aPendingStep()&amp#27;[39m
+        &amp#27;[36mTODO: implement me&amp#27;[39m
+  &amp#27;[33m↷&amp#27;[39m &amp#27;[33m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m     &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Ambiguous step" classname="sample.RunCucumberTest" time="0.013">
+    <error message="&quot;an ambiguous step&quot; matches more than one step definition:&#10;  &quot;^an ambiguous step$&quot; in sample.StepDefinitions.anAmbiguousStepAgain()&#10;  &quot;an ambiguous step&quot; in sample.StepDefinitions.anAmbiguousStep()" type="io.cucumber.core.runner.AmbiguousStepDefinitionsException"><![CDATA[io.cucumber.core.runner.AmbiguousStepDefinitionsException: 
+"an ambiguous step" matches more than one step definition:
+  "^an ambiguous step$" in sample.StepDefinitions.anAmbiguousStepAgain()
+  "an ambiguous step" in sample.StepDefinitions.anAmbiguousStep()
+	at io.cucumber.core.runner.CachingGlue.findStepDefinitionMatch(CachingGlue.java:483)
+	at io.cucumber.core.runner.CachingGlue.stepDefinitionMatch(CachingGlue.java:452)
+	at io.cucumber.core.runner.Runner.matchStepToStepDefinition(Runner.java:257)
+	at io.cucumber.core.runner.Runner.createTestStepsForPickleSteps(Runner.java:237)
+	at io.cucumber.core.runner.Runner.createTestCaseForPickle(Runner.java:219)
+	at io.cucumber.core.runner.Runner.runPickle(Runner.java:90)
+	at io.cucumber.junit.PickleRunners$NoStepDescriptions.lambda$run$0(PickleRunners.java:159)
+	at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$8(CucumberExecutionContext.java:149)
+	at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:24)
+	at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:149)
+	at io.cucumber.junit.PickleRunners$NoStepDescriptions.run(PickleRunners.java:156)
+	at io.cucumber.junit.FeatureRunner.runChild(FeatureRunner.java:116)
+	at io.cucumber.junit.FeatureRunner.runChild(FeatureRunner.java:31)
+	at io.cucumber.junit.FeatureRunner.run(FeatureRunner.java:109)
+	at io.cucumber.junit.Cucumber.runChild(Cucumber.java:206)
+	at io.cucumber.junit.Cucumber.runChild(Cucumber.java:95)
+	at io.cucumber.junit.Cucumber$StartAndFinishTestRun.lambda$evaluate$0(Cucumber.java:241)
+	at io.cucumber.junit.Cucumber$ThrowableCollector.execute(Cucumber.java:262)
+	at io.cucumber.junit.Cucumber$StartAndFinishTestRun.lambda$evaluate$1(Cucumber.java:239)
+	at io.cucumber.junit.Cucumber$ThrowableCollector.execute(Cucumber.java:262)
+	at io.cucumber.junit.Cucumber$StartAndFinishTestRun.evaluate(Cucumber.java:237)
+]]></error>
+    <system-out><![CDATA[
+@BSPID2001REV0.1.0
+&amp#27;[1mScenario:&amp#27;[22m Ambiguous step          &amp#27;[90m# classpath:features/basics.feature:32&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m          &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[35m✘&amp#27;[39m &amp#27;[35m&amp#27;[1mWhen &amp#27;[22man ambiguous step&amp#27;[39m
+        Multiple matching step definitions found:
+        &amp#27;[35m"an ambiguous step" matches more than one step definition:&amp#27;[39m
+        &amp#27;[35m  "^an ambiguous step$" in sample.StepDefinitions.anAmbiguousStepAgain()&amp#27;[39m
+        &amp#27;[35m  "an ambiguous step" in sample.StepDefinitions.anAmbiguousStep()&amp#27;[39m
+  &amp#27;[33m↷&amp#27;[39m &amp#27;[33m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m     &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Skipped scenario" classname="sample.RunCucumberTest" time="0.0">
+    <skipped type="org.junit.AssumptionViolatedException"><![CDATA[org.junit.AssumptionViolatedException: skipped from a step
+	at sample.StepDefinitions.aStepThatSkipsTheScenario(StepDefinitions.java:63)
+	at ✽.a step that skips the scenario(classpath:features/basics.feature:39)
+]]></skipped>
+    <system-out><![CDATA[
+@BSPID2001REV0.1.0
+&amp#27;[1mScenario:&amp#27;[22m Skipped scenario              &amp#27;[90m# classpath:features/basics.feature:37&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m       &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m                &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[33m↷&amp#27;[39m &amp#27;[33m&amp#27;[1mWhen &amp#27;[22ma step that skips the scenario&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.aStepThatSkipsTheScenario()&amp#27;[39m
+        &amp#27;[33mskipped from a step&amp#27;[39m
+  &amp#27;[33m↷&amp#27;[39m &amp#27;[33m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m           &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Repeated identical steps" classname="sample.RunCucumberTest" time="0.004">
+    <error message="counter incremented more than once" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: counter incremented more than once
+	at sample.StepDefinitions.theCounterIsIncremented(StepDefinitions.java:69)
+	at ✽.the counter is incremented(classpath:features/basics.feature:45)
+]]></error>
+    <system-out><![CDATA[
+@BSPID2001REV0.1.0
+&amp#27;[1mScenario:&amp#27;[22m Repeated identical steps  &amp#27;[90m# classpath:features/basics.feature:42&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m   &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m            &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe counter is incremented&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.theCounterIsIncremented()&amp#27;[39m
+  &amp#27;[31m✘&amp#27;[39m &amp#27;[31m&amp#27;[1mAnd &amp#27;[22mthe counter is incremented&amp#27;[39m  &amp#27;[90m# sample.StepDefinitions.theCounterIsIncremented()&amp#27;[39m
+        &amp#27;[31mjava.lang.IllegalStateException: counter incremented more than once&amp#27;[39m
+        &amp#27;[31m	at sample.StepDefinitions.theCounterIsIncremented(StepDefinitions.java:69)&amp#27;[39m
+        &amp#27;[31m	at ✽.the counter is incremented(classpath:features/basics.feature:45)&amp#27;[39m
+  &amp#27;[33m↷&amp#27;[39m &amp#27;[33m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m       &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Data table and doc string" classname="sample.RunCucumberTest" time="0.017">
+    <system-out><![CDATA[
+@BSPID2001REV0.1.0
+&amp#27;[1mScenario:&amp#27;[22m Data table and doc string &amp#27;[90m# classpath:features/basics.feature:48&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m   &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe following cucumbers:&amp#27;[39m  &amp#27;[90m# sample.StepDefinitions.theFollowingCucumbers(io.cucumber.datatable.DataTable)&amp#27;[39m
+      | colour | count |
+      | green  | 3     |
+      | red    | 1     |
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe following note:&amp#27;[39m         &amp#27;[90m# sample.StepDefinitions.theFollowingNote(java.lang.String)&amp#27;[39m
+      """
+      Line one with <xml> & "quotes"
+      Line two
+      """
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe cucumber count is &amp#27;[1m4&amp#27;[22m&amp#27;[39m    &amp#27;[90m# sample.StepDefinitions.theCucumberCountIs(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Shared scenario name" classname="sample.RunCucumberTest" time="0.003">
+    <system-out><![CDATA[
+@BSPID2001REV0.1.0
+&amp#27;[1mScenario:&amp#27;[22m Shared scenario name    &amp#27;[90m# classpath:features/basics.feature:60&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m          &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m     &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Eating 5 of 12 cucumbers #1" classname="sample.RunCucumberTest" time="0.006">
+    <system-out><![CDATA[
+&amp#27;[1mScenario Outline:&amp#27;[22m Eating 5 of 12 cucumbers &amp#27;[90m# classpath:features/outlines.feature:13&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m          &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthere are &amp#27;[1m12&amp#27;[22m cucumbers&amp#27;[39m           &amp#27;[90m# sample.StepDefinitions.thereAreCucumbers(int)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mI eat &amp#27;[1m5&amp#27;[22m cucumbers&amp#27;[39m                 &amp#27;[90m# sample.StepDefinitions.iEatCucumbers(int)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mI should have &amp#27;[1m7&amp#27;[22m cucumbers&amp#27;[39m         &amp#27;[90m# sample.StepDefinitions.theCucumberCountIs(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Eating 5 of 20 cucumbers" classname="sample.RunCucumberTest" time="0.007">
+    <failure message="15 != 14" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: 15 != 14
+	at sample.StepDefinitions.theCucumberCountIs(StepDefinitions.java:89)
+	at ✽.I should have 14 cucumbers(classpath:features/outlines.feature:9)
+]]></failure>
+    <system-out><![CDATA[
+&amp#27;[1mScenario Outline:&amp#27;[22m Eating 5 of 20 cucumbers &amp#27;[90m# classpath:features/outlines.feature:14&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m          &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthere are &amp#27;[1m20&amp#27;[22m cucumbers&amp#27;[39m           &amp#27;[90m# sample.StepDefinitions.thereAreCucumbers(int)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mI eat &amp#27;[1m5&amp#27;[22m cucumbers&amp#27;[39m                 &amp#27;[90m# sample.StepDefinitions.iEatCucumbers(int)&amp#27;[39m
+  &amp#27;[31m✘&amp#27;[39m &amp#27;[31m&amp#27;[1mThen &amp#27;[22mI should have &amp#27;[1m14&amp#27;[22m cucumbers&amp#27;[39m        &amp#27;[90m# sample.StepDefinitions.theCucumberCountIs(int)&amp#27;[39m
+        &amp#27;[31mjava.lang.AssertionError: 15 != 14&amp#27;[39m
+        &amp#27;[31m	at sample.StepDefinitions.theCucumberCountIs(StepDefinitions.java:89)&amp#27;[39m
+        &amp#27;[31m	at ✽.I should have 14 cucumbers(classpath:features/outlines.feature:9)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Eating 1 of 100 cucumbers" classname="sample.RunCucumberTest" time="0.004">
+    <system-out><![CDATA[
+&amp#27;[1mScenario Outline:&amp#27;[22m Eating 1 of 100 cucumbers &amp#27;[90m# classpath:features/outlines.feature:18&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m           &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthere are &amp#27;[1m100&amp#27;[22m cucumbers&amp#27;[39m           &amp#27;[90m# sample.StepDefinitions.thereAreCucumbers(int)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mI eat &amp#27;[1m1&amp#27;[22m cucumbers&amp#27;[39m                  &amp#27;[90m# sample.StepDefinitions.iEatCucumbers(int)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mI should have &amp#27;[1m99&amp#27;[22m cucumbers&amp#27;[39m         &amp#27;[90m# sample.StepDefinitions.theCucumberCountIs(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Eating 5 of 12 cucumbers #2" classname="sample.RunCucumberTest" time="0.005">
+    <failure message="7 != 8" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: 7 != 8
+	at sample.StepDefinitions.theCucumberCountIs(StepDefinitions.java:89)
+	at ✽.I should have 8 cucumbers(classpath:features/outlines.feature:9)
+]]></failure>
+    <system-out><![CDATA[
+&amp#27;[1mScenario Outline:&amp#27;[22m Eating 5 of 12 cucumbers &amp#27;[90m# classpath:features/outlines.feature:19&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m          &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthere are &amp#27;[1m12&amp#27;[22m cucumbers&amp#27;[39m           &amp#27;[90m# sample.StepDefinitions.thereAreCucumbers(int)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mI eat &amp#27;[1m5&amp#27;[22m cucumbers&amp#27;[39m                 &amp#27;[90m# sample.StepDefinitions.iEatCucumbers(int)&amp#27;[39m
+  &amp#27;[31m✘&amp#27;[39m &amp#27;[31m&amp#27;[1mThen &amp#27;[22mI should have &amp#27;[1m8&amp#27;[22m cucumbers&amp#27;[39m         &amp#27;[90m# sample.StepDefinitions.theCucumberCountIs(int)&amp#27;[39m
+        &amp#27;[31mjava.lang.AssertionError: 7 != 8&amp#27;[39m
+        &amp#27;[31m	at sample.StepDefinitions.theCucumberCountIs(StepDefinitions.java:89)&amp#27;[39m
+        &amp#27;[31m	at ✽.I should have 8 cucumbers(classpath:features/outlines.feature:9)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Shared scenario name" classname="sample.RunCucumberTest" time="0.004">
+    <failure message="same name in another feature" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: same name in another feature
+	at sample.StepDefinitions.aStepThatFailsWith(StepDefinitions.java:40)
+	at ✽.a step that fails with "same name in another feature"(classpath:features/outlines.feature:23)
+]]></failure>
+    <system-out><![CDATA[
+&amp#27;[1mScenario:&amp#27;[22m Shared scenario name                                 &amp#27;[90m# classpath:features/outlines.feature:21&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m                              &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m                                       &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[31m✘&amp#27;[39m &amp#27;[31m&amp#27;[1mThen &amp#27;[22ma step that fails with &amp#27;[1m"same name in another feature"&amp#27;[22m&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.aStepThatFailsWith(java.lang.String)&amp#27;[39m
+        &amp#27;[31mjava.lang.AssertionError: same name in another feature&amp#27;[39m
+        &amp#27;[31m	at sample.StepDefinitions.aStepThatFailsWith(StepDefinitions.java:40)&amp#27;[39m
+        &amp#27;[31m	at ✽.a step that fails with "same name in another feature"(classpath:features/outlines.feature:23)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Counting cucumbers" classname="sample.RunCucumberTest" time="0.003">
+    <system-out><![CDATA[
+&amp#27;[1mScenario Outline:&amp#27;[22m Counting cucumbers &amp#27;[90m# classpath:features/outlines.feature:31&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m    &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthere are &amp#27;[1m3&amp#27;[22m cucumbers&amp#27;[39m      &amp#27;[90m# sample.StepDefinitions.thereAreCucumbers(int)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe cucumber count is &amp#27;[1m3&amp#27;[22m&amp#27;[39m     &amp#27;[90m# sample.StepDefinitions.theCucumberCountIs(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Rule scenario fails" classname="sample.RunCucumberTest" time="0.005">
+    <failure message="rule failure" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: rule failure
+	at sample.StepDefinitions.aStepThatFailsWith(StepDefinitions.java:40)
+	at ✽.a step that fails with "rule failure"(classpath:features/rules.feature:12)
+]]></failure>
+    <system-out><![CDATA[
+&amp#27;[1mScenario:&amp#27;[22m Rule scenario fails                  &amp#27;[90m# classpath:features/rules.feature:10&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m              &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma rule background step&amp#27;[39m               &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m                       &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[31m✘&amp#27;[39m &amp#27;[31m&amp#27;[1mThen &amp#27;[22ma step that fails with &amp#27;[1m"rule failure"&amp#27;[22m&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.aStepThatFailsWith(java.lang.String)&amp#27;[39m
+        &amp#27;[31mjava.lang.AssertionError: rule failure&amp#27;[39m
+        &amp#27;[31m	at sample.StepDefinitions.aStepThatFailsWith(StepDefinitions.java:40)&amp#27;[39m
+        &amp#27;[31m	at ✽.a step that fails with "rule failure"(classpath:features/rules.feature:12)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Rule scenario passes" classname="sample.RunCucumberTest" time="0.003">
+    <system-out><![CDATA[
+&amp#27;[1mScenario:&amp#27;[22m Rule scenario passes    &amp#27;[90m# classpath:features/rules.feature:15&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe background is ready&amp#27;[39m &amp#27;[90m# sample.StepDefinitions.theBackgroundIsReady()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma passing step&amp#27;[39m          &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22ma final passing step&amp#27;[39m     &amp#27;[90m# sample.StepDefinitions.aPassingStep()&amp#27;[39m
+]]></system-out>
+  </testcase>
+</testsuite>

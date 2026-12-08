@@ -52,21 +52,21 @@ public class Bdd2OctaneHandlerITCase extends Bdd2OctaneITCase {
     public static List<Object[]> data() {
         return Arrays.asList(new Object[][]{
                 //single feature file
-                {Framework.CUCUMBER_JS, "src/test/resources/cucumber-js/cucumber-junit-test-with-examples-has-same-name.xml", "src/test/resources/features/robustgherkin03.feature", "singleResults/cucumber-js-final.xml", "**/singleResults/standard-single-cucumber-js-final.xml"},
+                {Framework.CUCUMBER_JS, "src/test/resources/cucumber-js/13.3.0/reports/split/basics.xml", "src/test/resources/cucumber-js/13.3.0/features/basics.feature", "singleResults/cucumber-js-final.xml", "**/singleResults/standard-single-cucumber-js-final.xml"},
                 {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/junit-passed.xml", "src/test/resources/features/robustgherkin.feature", "singleResults/cucumber-jvm-final.xml", "**/singleResults/standard-single-cucumber-jvm-final.xml"},
                 {Framework.CUCUMBER_RUBY, "src/test/resources/cucumber-ruby/passed_skipped_failed.xml", "src/test/resources/features/robustgherkin.feature", "singleResults/cucumber-ruby-final.xml", "**/singleResults/standard-single-cucumber-ruby-final.xml"},
                 {Framework.PHP_BEHAT, "src/test/resources/php-behat/fail-assert-1.xml", "src/test/resources/features/robustgherkin.feature", "singleResults/php-behat-final.xml", "**/singleResults/standard-single-php-behat-final.xml"},
                 {Framework.PYTHON_BEHAVE, "src/test/resources/python-behave/TESTS-python-behave-pass-skip-fail.xml", "src/test/resources/features/dealer.feature", "singleResults/python-behave-final.xml", "**/singleResults/standard-single-python-behave-final.xml"},
                 {Framework.PYTHON_RADISH, "src/test/resources/python-radish/python-radish-skipped-passed-failed.xml", "src/test/resources/features/robustgherkin03.feature", "singleResults/python-radish-final.xml", "**/singleResults/standard-single-python-radish-final.xml"},
                 //multiple feature files - different file path
-                {Framework.CUCUMBER_JS, "src/test/resources/cucumber-js/cucumber*.xml", "src/test/resources/features/*.feature", "multipleDifferentResults/cucumber-js-final.xml", "**/multipleDifferentResults/standard-multipleDifferent-cucumber-js-final.xml"},
+                {Framework.CUCUMBER_JS, "src/test/resources/cucumber-js/13.3.0/reports/split/*.xml", "src/test/resources/cucumber-js/13.3.0/features/*.feature", "multipleDifferentResults/cucumber-js-final.xml", "**/multipleDifferentResults/standard-multipleDifferent-cucumber-js-final.xml"},
                 {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/**/*passed.xml", "src/test/resources/features/*.feature", "multipleDifferentResults/cucumber-jvm-final.xml", "**/multipleDifferentResults/standard-multipleDifferent-cucumber-jvm-final.xml"},
                 {Framework.CUCUMBER_RUBY, "src/test/resources/cucumber-ruby/*passed.xml", "src/test/resources/features/*.feature", "multipleDifferentResults/cucumber-ruby-final.xml", "**/multipleDifferentResults/standard-multipleDifferent-cucumber-ruby-final.xml"},
                 {Framework.PHP_BEHAT, "src/test/resources/php-behat/*pass*.xml", "src/test/resources/features/*.feature", "multipleDifferentResults/php-behat-final.xml", "**/multipleDifferentResults/standard-multipleDifferent-php-behat-final.xml"},
                 {Framework.PYTHON_BEHAVE, "src/test/resources/python-behave/*skipped*.xml", "src/test/resources/features/*.feature", "multipleDifferentResults/python-behave-final.xml", "**/multipleDifferentResults/standard-multipleDifferent-python-behave-final.xml"},
                 {Framework.PYTHON_RADISH, "src/test/resources/python-radish/*all-pass*.xml", "src/test/resources/features/*.feature", "multipleDifferentResults/python-radish-final.xml", "**/multipleDifferentResults/standard-multipleDifferent-python-radish-final.xml"},
                 //multiple feature files - same file path
-                {Framework.CUCUMBER_JS, "src/test/resources/cucumber-js/*test-report.xml", "**/*.feature", "multipleSameResults/cucumber-js-final.xml", "**/multipleSameResults/standard-multipleSame-cucumber-js-final.xml"},
+                {Framework.CUCUMBER_JS, "src/test/resources/cucumber-js/13.3.0/reports/**/*.xml", "src/test/resources/cucumber-js/13.3.0/features/*.feature", "multipleSameResults/cucumber-js-final.xml", "**/multipleSameResults/standard-multipleSame-cucumber-js-final.xml"},
                 {Framework.CUCUMBER_JVM, "**/junit-passed.xml", "**/*.feature", "multipleSameResults/cucumber-jvm-final.xml", "**/multipleSameResults/standard-multipleSame-cucumber-jvm-final.xml"},
                 {Framework.CUCUMBER_RUBY, "src/test/resources/cucumber-ruby/TEST*.xml", "src/test/resources/features/*.feature", "multipleSameResults/cucumber-ruby-final.xml", "**/multipleSameResults/standard-multipleSame-cucumber-ruby-final.xml"},
                 {Framework.PHP_BEHAT, "src/test/resources/php-behat/*1.xml", "src/test/resources/features/*.feature", "multipleSameResults/php-behat-final.xml", "**/multipleSameResults/standard-multipleSame-php-behat-final.xml"},
@@ -105,6 +105,20 @@ public class Bdd2OctaneHandlerITCase extends Bdd2OctaneITCase {
                 {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/junit5/*.xml", "src/test/resources/features/junit5/*.feature", "separateResults/cucumber-jvm-final19.xml", "**/separateResults/standard-cucumber-jvm-final19.xml"},
                 //empty feature name - fallback to scenario name lookup
                 {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/empty-feature-name/TEST-empty-feature-name.xml", "src/test/resources/features/feature_name_is_empty.feature", "separateResults/cucumber-jvm-final20.xml", "**/separateResults/standard-cucumber-jvm-final20.xml"},
+                //cucumber-ruby 12.0.1 reports
+                {Framework.CUCUMBER_RUBY, "src/test/resources/cucumber-ruby/12.0.1/reports/*.xml", "src/test/resources/cucumber-ruby/12.0.1/features/*.feature", "separateResults/cucumber-ruby-12.0.1-final.xml", "**/separateResults/standard-cucumber-ruby-12.0.1-final.xml"},
+                //python-behave 1.3.3 reports
+                {Framework.PYTHON_BEHAVE, "src/test/resources/python-behave/1.3.3/reports/*.xml", "src/test/resources/python-behave/1.3.3/features/*.feature", "separateResults/python-behave-1.3.3-final.xml", "**/separateResults/standard-python-behave-1.3.3-final.xml"},
+                //php-behat 4.1.1 report
+                {Framework.PHP_BEHAT, "src/test/resources/php-behat/4.1.1/reports/*.xml", "src/test/resources/php-behat/4.1.1/features/*.feature", "separateResults/php-behat-4.1.1-final.xml", "**/separateResults/standard-php-behat-4.1.1-final.xml"},
+                //cucumber-jvm 8.1.0 reports of the junit plugin, and of Surefire 3.6.1 with JUnit 5 and with JUnit 4
+                {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/8.1.0/reports/cucumber.xml", "src/test/resources/cucumber-jvm/8.1.0/features/*.feature", "separateResults/cucumber-jvm-8.1.0-final.xml", "**/separateResults/standard-cucumber-jvm-8.1.0-final.xml"},
+                {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/8.1.0/reports/surefire-junit5/*.xml", "src/test/resources/cucumber-jvm/8.1.0/features/*.feature", "separateResults/cucumber-jvm-8.1.0-surefire-junit5-final.xml", "**/separateResults/standard-cucumber-jvm-8.1.0-surefire-junit5-final.xml"},
+                {Framework.CUCUMBER_JVM, "src/test/resources/cucumber-jvm/8.1.0/reports/surefire-junit4/*.xml", "src/test/resources/cucumber-jvm/8.1.0/features/*.feature", "separateResults/cucumber-jvm-8.1.0-surefire-junit4-final.xml", "**/separateResults/standard-cucumber-jvm-8.1.0-surefire-junit4-final.xml"},
+                //python-radish 0.18.4 report
+                {Framework.PYTHON_RADISH, "src/test/resources/python-radish/0.18.4/reports/radish.xml", "src/test/resources/python-radish/0.18.4/features/*.feature", "separateResults/python-radish-0.18.4-final.xml", "**/separateResults/standard-python-radish-0.18.4-final.xml"},
+                //python-radish 0.18.4 report of scenarios that failed in hooks, which abort the run
+                {Framework.PYTHON_RADISH, "src/test/resources/python-radish/0.18.4/hooks/hooks.xml", "src/test/resources/python-radish/0.18.4/hooks/hooks.feature", "separateResults/python-radish-0.18.4-hooks-final.xml", "**/separateResults/standard-python-radish-0.18.4-hooks-final.xml"},
         });
 
     }

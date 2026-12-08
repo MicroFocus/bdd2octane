@@ -1,0 +1,47 @@
+<testsuite name="hooks.Latest hooks" tests="2" errors="2" failures="0" skipped="0" time="0.000215" timestamp="2026-11-30T10:21:23.561746" hostname="05e925fbf31b"><testcase classname="hooks.Latest hooks" name="Before hook fails" status="hook_error" time="0"><error type="RuntimeError" message="HOOK-ERROR in before_scenario: RuntimeError: before hook failure">
+<![CDATA[Traceback:
+  File "/usr/local/lib/python3.11/site-packages/behave/runner.py", line 770, in run_hook
+    self.hooks[hook_name](ctx, *args)
+  File "features/environment.py", line 3, in before_scenario
+    raise RuntimeError('before hook failure')
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+
+  @failing-before-hook
+  Scenario: Before hook fails
+    Given a passing step ... untested in 0.000s
+    Then a final passing step ... untested in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+
+Captured stdout:
+HOOK-ERROR in before_scenario: RuntimeError: before hook failure
+
+]]>
+</system-out></testcase><testcase classname="hooks.Latest hooks" name="After hook fails" status="hook_error" time="0.000215"><error type="RuntimeError" message="HOOK-ERROR in after_scenario: RuntimeError: after hook failure">
+<![CDATA[Traceback:
+  File "/usr/local/lib/python3.11/site-packages/behave/runner.py", line 770, in run_hook
+    self.hooks[hook_name](ctx, *args)
+  File "features/environment.py", line 8, in after_scenario
+    raise RuntimeError('after hook failure')
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+
+  @failing-after-hook
+  Scenario: After hook fails
+    Given a passing step ... passed in 0.000s
+    Then a final passing step ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+
+Captured stdout:
+HOOK-ERROR in after_scenario: RuntimeError: after hook failure
+
+]]>
+</system-out></testcase></testsuite>
