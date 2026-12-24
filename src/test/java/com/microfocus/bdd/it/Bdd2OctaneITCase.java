@@ -197,10 +197,8 @@ public abstract class Bdd2OctaneITCase {
                         String controlNodeXpath = difference.getControlNodeDetail().getXpathLocation();
                         if (!nodeName.equals("started")) {
                             if (nodeName.equals("path")) {
-                                String[] controlNodeTextContentArray = controlNodeTextContent.split("\\\\");
-                                String[] testNodeTextContentArray = testNodeTextContent.split("/");
-                                controlNodeTextContent = Arrays.toString(controlNodeTextContentArray);
-                                testNodeTextContent = Arrays.toString(testNodeTextContentArray);
+                                controlNodeTextContent = controlNodeTextContent.replace('\\', '/');
+                                testNodeTextContent = testNodeTextContent.replace('\\', '/');
                             }
                             compareText(controlNodeXpath, controlNodeTextContent, testNodeTextContent);
                         }

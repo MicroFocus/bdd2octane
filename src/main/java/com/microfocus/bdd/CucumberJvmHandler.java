@@ -1,7 +1,7 @@
- /**
+/**
  *
  * Copyright 2021-2023 Open Text
- *
+ * <p>
  * The only warranties for products and services of Open Text and
  * its affiliates and licensors (“Open Text”) are as may be set forth
  * in the express warranty statements accompanying such products and services.
@@ -9,20 +9,20 @@
  * Open Text shall not be liable for technical or editorial errors or
  * omissions contained herein. The information contained herein is subject
  * to change without notice.
- *
+ * <p>
  * Except as specifically indicated otherwise, this document contains
  * confidential information and a valid license is required for possession,
  * use or copying. If this work is provided to the U.S. Government,
  * consistent with FAR 12.211 and 12.212, Commercial Computer Software,
  * Computer Software Documentation, and Technical Data for Commercial Items are
  * licensed to the U.S. Government under vendor's standard commercial license.
- *
- *  Licensed under the Apache License, Version 2.0 (the "License");
+ * <p>
+ * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
+ * <p>
+ * http://www.apache.org/licenses/LICENSE-2.0
+ * <p>
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -31,8 +31,8 @@
  */
 package com.microfocus.bdd;
 
-
 import com.microfocus.bdd.api.*;
+
 import io.cucumber.messages.types.FeatureChild;
 import io.cucumber.messages.types.Rule;
 import io.cucumber.messages.types.RuleChild;
@@ -44,7 +44,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
- public class CucumberJvmHandler implements BddFrameworkHandler {
+public class CucumberJvmHandler implements BddFrameworkHandler {
 
     private Element element;
     private String errorMessage;
@@ -66,10 +66,12 @@ import java.util.stream.Collectors;
             Element child = element.getChildren().get(0);
             String childName = child.getName();
             if (childName.equals("error") && ("io.cucumber.junit.UndefinedThrowable".equals(child.getAttribute("type")) ||
-                    "io.cucumber.junit.UndefinedStepException".equals(child.getAttribute("type")))) {
+                                              "io.cucumber.junit.UndefinedStepException".equals(child.getAttribute("type")))) {
                 /* sample error
-                <error message="The step &quot;nothing happened&quot; is undefined" type="io.cucumber.junit.UndefinedThrowable">io.cucumber.junit.UndefinedThrowable: The step &quot;nothing happened&quot; is undefined</error>
-                <error message="The step &apos;yet another action&apos; is undefined" type="io.cucumber.junit.UndefinedStepException">(for version io.cucumber 7.0.0)
+                <error message="The step &quot;nothing happened&quot; is undefined" type="io.cucumber.junit.UndefinedThrowable">io
+                .cucumber.junit.UndefinedThrowable: The step &quot;nothing happened&quot; is undefined</error>
+                <error message="The step &apos;yet another action&apos; is undefined" type="io.cucumber.junit.UndefinedStepException">
+                (for version io.cucumber 7.0.0)
                 */
 
                 errorMessage = child.getAttribute("message");
@@ -136,8 +138,9 @@ java.lang.AssertionError
             } else if (childName.equals("skipped")) {
                 isSkipped = true;
             }
-            systemErrors = element.getChildren().stream().filter(elm->"system-err".equalsIgnoreCase(elm.getName()))
-                    .map(Element::getText).collect(Collectors.joining("\n"));
+            systemErrors =
+                    element.getChildren().stream().filter(elm -> "system-err".equalsIgnoreCase(elm.getName())).map(Element::getText).collect(
+                            Collectors.joining("\n"));
 
         }
     }
@@ -183,12 +186,22 @@ java.lang.AssertionError
     }
 
     private void extractFeatureFilePath(String line) {
-        int startOfFileLocation = line.lastIndexOf("(");
-        failedStep = line.substring(line.indexOf(".") + 1, startOfFileLocation);
-        featureFile = line.substring(startOfFileLocation + 1, line.lastIndexOf(')'));
-        int lineNumIndex = featureFile.lastIndexOf(':');
-        failedLineNum = featureFile.substring(lineNumIndex + 1);
-        featureFile = featureFile.substring(0, lineNumIndex);
+
+        if (line == null || line.isEmpty()) {
+            return;
+        }
+
+        Pattern pattern = Pattern.compile("^at\\s+[^.]*\\.(.*?)\\((.*\\.feature):(\\d+)\\)\\s*$");
+
+        Matcher matcher = pattern.matcher(line);
+
+        if (!matcher.matches()) {
+            return;
+        }
+
+        failedStep = matcher.group(1).trim();
+        featureFile = matcher.group(2);
+        failedLineNum = matcher.group(3);
     }
 
     @Override
@@ -255,8 +268,7 @@ java.lang.AssertionError
                 //start find matching scenario with removing last part after dash per iteration
                 while (hasDashSeperator) {
                     for (FeatureChild fChild : feature.getGherkinDocument().getFeature().get().getChildren()) {
-                        if (fChild.getScenario().isPresent() &&
-                                fChild.getScenario().get().getName().equals(sceNamePart)) {
+                        if (fChild.getScenario().isPresent() && fChild.getScenario().get().getName().equals(sceNamePart)) {
                             if (fChild.getScenario().get().getExamples().isEmpty()) {
                                 return sceName;
                             } else {
@@ -267,17 +279,15 @@ java.lang.AssertionError
                             //check with scenarios under rule
                             Rule rule = fChild.getRule().get();
                             for (RuleChild rChild : rule.getChildren()) {
-                                if (rChild.getScenario().isPresent() &&
-                                        rChild.getScenario().get().getName().equals(sceNamePart)) {
+                                if (rChild.getScenario().isPresent() && rChild.getScenario().get().getName().equals(sceNamePart)) {
                                     return sceNamePart;
                                 }
                             }
                             //check with scenario under rule after removing rule part from element value
-                            if(sceNamePart.startsWith(rule.getName() + " - ")){
+                            if (sceNamePart.startsWith(rule.getName() + " - ")) {
                                 String ruleScenarioPart = sceNamePart.split(rule.getName() + " - ")[1].trim();
                                 for (RuleChild rChild : rule.getChildren()) {
-                                    if (rChild.getScenario().isPresent() &&
-                                            rChild.getScenario().get().getName().equals(ruleScenarioPart)) {
+                                    if (rChild.getScenario().isPresent() && rChild.getScenario().get().getName().equals(ruleScenarioPart)) {
                                         return ruleScenarioPart;
                                     }
                                 }
@@ -286,12 +296,12 @@ java.lang.AssertionError
                     }
                     //removing last part after dash for matching scenario, will run once without removing last part after dash
                     hasDashSeperator = sceNamePart.contains("-");
-                    if(hasDashSeperator) {
+                    if (hasDashSeperator) {
                         int lastIndex = sceNamePart.lastIndexOf("-");
                         sceNamePart = sceNamePart.substring(0, lastIndex).trim();
                     }
                 }
-//                return sceName;
+                //                return sceName;
             }
         }
         return null;
@@ -337,19 +347,15 @@ java.lang.AssertionError
         }
         if (octaneStep.getName().equals(failedStep)) {
             octaneStep.setStatus(Status.FAILED);
-            if(octaneStep.getAddSystemErrors() && systemErrors!= null && !systemErrors.isEmpty()){
-                octaneStep.setErrorMessage(errorMessage + "\n" +
-                        "-------------------------------\n" +
-                        "SYSTEM-ERRORS:\n"+systemErrors);
+            if (octaneStep.getAddSystemErrors() && systemErrors != null && !systemErrors.isEmpty()) {
+                octaneStep.setErrorMessage(errorMessage + "\n" + "-------------------------------\n" + "SYSTEM-ERRORS:\n" + systemErrors);
             } else {
                 octaneStep.setErrorMessage(errorMessage);
             }
-        } else if((octaneStep.getKeyword() + " " + octaneStep.getName()).equals(failedStep)){
+        } else if ((octaneStep.getKeyword() + " " + octaneStep.getName()).equals(failedStep)) {
             octaneStep.setStatus(Status.FAILED);
-            if(octaneStep.getAddSystemErrors() && systemErrors!= null && !systemErrors.isEmpty()){
-                octaneStep.setErrorMessage(errorMessage + "\n" +
-                        "-------------------------------\n" +
-                        "SYSTEM-ERRORS:\n"+systemErrors);
+            if (octaneStep.getAddSystemErrors() && systemErrors != null && !systemErrors.isEmpty()) {
+                octaneStep.setErrorMessage(errorMessage + "\n" + "-------------------------------\n" + "SYSTEM-ERRORS:\n" + systemErrors);
             } else {
                 octaneStep.setErrorMessage(errorMessage);
             }
